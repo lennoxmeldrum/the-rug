@@ -1,0 +1,3385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE RUG — walk through the story, and wander off it</title>
+<style>
+  :root {
+    --dusk-deep: #191621;
+    --dusk-mid: #231F2E;
+    --dusk-soft: #2E293D;
+    --amber: #D9822B;
+    --amber-light: #E8B153;
+    --crimson: #8F2D2D;
+    --crimson-dark: #681D1D;
+    --teal: #2B7A78;
+    --teal-light: #4AA39F;
+    --cream: #F4ECD8;
+    --cream-warm: #EAE0C7;
+    --cream-border: #D2C3A3;
+    --ink: #141115;
+    --ink-muted: #574D46;
+    --oatmeal: #CFC5B0;
+    --oatmeal-line: #B8AD97;
+    --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background-color: var(--dusk-deep);
+    color: var(--cream);
+    font-family: var(--sans);
+    min-height: 100vh;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(217, 130, 43, 0.12) 0%, transparent 52%),
+      radial-gradient(ellipse at 88% 100%, rgba(43, 122, 120, 0.14) 0%, transparent 55%);
+  }
+
+  /* Subtle SVG Scene Animations */
+  @keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.45; }
+  }
+  @keyframes dustDrift {
+    0% { transform: translate(0, 0); opacity: 0.25; }
+    50% { transform: translate(12px, -9px); opacity: 0.65; }
+    100% { transform: translate(0, 0); opacity: 0.25; }
+  }
+  @keyframes palmSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2.4deg); }
+  }
+  @keyframes waterShimmer {
+    0%, 100% { transform: translateX(0px); opacity: 0.55; }
+    50% { transform: translateX(10px); opacity: 0.9; }
+  }
+  @keyframes fanSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes beamPulse {
+    0%, 100% { opacity: 0.22; }
+    50% { opacity: 0.36; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .anim-neon { animation: neonFlicker 5.5s infinite; }
+  .anim-dust { animation: dustDrift 7s ease-in-out infinite; }
+  .anim-dust-2 { animation: dustDrift 9.5s ease-in-out infinite reverse; }
+  .anim-palm { transform-origin: 95px 180px; animation: palmSway 6s ease-in-out infinite; }
+  .anim-shimmer { animation: waterShimmer 4.2s ease-in-out infinite; }
+  .anim-fan { transform-origin: 320px 64px; animation: fanSpin 14s linear infinite; }
+  .anim-beam { animation: beamPulse 4s ease-in-out infinite; }
+  .anim-float { animation: floatSlow 4.5s ease-in-out infinite; }
+
+  /* Top Navigation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(25, 22, 33, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(232, 177, 83, 0.24);
+    padding: 0.65rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    cursor: pointer;
+  }
+
+  .brand-title {
+    font-family: var(--serif);
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--amber-light);
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-size: 0.76rem;
+    color: #B4A8B8;
+    font-style: italic;
+    font-family: var(--serif);
+    display: none;
+  }
+
+  @media (min-width: 760px) {
+    .brand-sub { display: inline; }
+  }
+
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    flex-wrap: wrap;
+  }
+
+  .ui-btn {
+    background: var(--dusk-mid);
+    color: var(--cream);
+    border: 1px solid rgba(232, 177, 83, 0.3);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+    font-family: var(--sans);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  .ui-btn:hover:not(:disabled) {
+    background: var(--dusk-soft);
+    border-color: var(--amber-light);
+  }
+
+  .ui-btn:focus-visible {
+    outline: 3px solid var(--amber-light);
+    outline-offset: 2px;
+  }
+
+  .ui-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .ui-btn:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+  }
+
+  .ui-btn.accent {
+    border-color: rgba(74, 163, 159, 0.7);
+    background: rgba(43, 122, 120, 0.25);
+  }
+
+  .ui-btn.accent:hover {
+    background: rgba(43, 122, 120, 0.44);
+    border-color: var(--teal-light);
+  }
+
+  /* Mobile Compact Loom Strip */
+  .mobile-rug-bar {
+    display: block;
+    background: var(--dusk-mid);
+    border-bottom: 1px solid rgba(232, 177, 83, 0.22);
+    padding: 0.55rem 1rem 0.65rem;
+    cursor: pointer;
+  }
+
+  .mobile-rug-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .rug-label {
+    font-family: var(--serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+  }
+
+  .mobile-rug-hint {
+    font-size: 0.74rem;
+    color: #C7BAC9;
+    text-decoration: underline;
+  }
+
+  .mobile-rug-canvas {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  @media (min-width: 980px) {
+    .mobile-rug-bar { display: none; }
+  }
+
+  /* Main Layout */
+  .app-shell {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 1.2rem 1rem 2.4rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 980px) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr) 272px;
+      padding: 1.7rem 1.5rem 2.8rem;
+      gap: 2.1rem;
+    }
+  }
+
+  /* Story Card */
+  .story-card {
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: var(--radius);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.58),
+      0 0 0 1px rgba(232, 177, 83, 0.36),
+      inset 0 0 46px rgba(143, 45, 45, 0.05);
+    overflow: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .story-card.fading {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  /* Flat-Vector Art Stage */
+  .art-stage {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 320px;
+    background: var(--dusk-deep);
+    border-bottom: 3px solid var(--crimson);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .art-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Card Body */
+  .card-body {
+    padding: 1.45rem 1.35rem 1.85rem;
+  }
+
+  @media (min-width: 640px) {
+    .card-body {
+      padding: 2rem 2.35rem 2.35rem;
+    }
+  }
+
+  /* Dynamic Stranger Bridge */
+  .stranger-bridge {
+    background: linear-gradient(to right, rgba(217, 130, 43, 0.13), rgba(217, 130, 43, 0.03));
+    border-left: 3.5px solid var(--amber);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 0.72rem 1rem;
+    margin-bottom: 1.15rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #3D312B;
+  }
+
+  .scorecard-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .scorecard-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--cream-border), transparent);
+  }
+
+  .scene-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--crimson);
+    line-height: 1.24;
+    letter-spacing: 0.01em;
+  }
+
+  @media (min-width: 640px) {
+    .scene-title { font-size: 1.78rem; }
+  }
+
+  .narration {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.76;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .narration p + p {
+    margin-top: 0.9rem;
+  }
+
+  .narration p.callback-line {
+    color: var(--ink-muted);
+    font-style: italic;
+    border-left: 2.5px solid var(--teal);
+    padding-left: 0.85rem;
+    font-size: 1.02rem;
+  }
+
+  /* Choices List — Strictly Unlabelled & Equal */
+  .choices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.68rem;
+    margin-top: 1.3rem;
+  }
+
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--cream-warm);
+    color: var(--ink);
+    border: 1.5px solid var(--cream-border);
+    border-radius: var(--radius-sm);
+    padding: 0.92rem 1.15rem;
+    font-family: var(--sans);
+    font-size: 1.01rem;
+    font-weight: 500;
+    line-height: 1.44;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    min-height: 54px;
+  }
+
+  .choice-btn:hover,
+  .choice-btn.focused-choice {
+    background: #FFFBF0;
+    border-color: var(--crimson);
+    box-shadow: 0 5px 16px rgba(143, 45, 45, 0.14);
+    transform: translateX(3px);
+  }
+
+  .choice-btn:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .choice-key {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: background 0.15s ease;
+  }
+
+  .choice-btn:hover .choice-key,
+  .choice-btn.focused-choice .choice-key {
+    background: var(--crimson);
+  }
+
+  /* Title Screen inside Story Card */
+  .title-hero {
+    text-align: center;
+    padding: 0.5rem 0 0.75rem;
+  }
+
+  .title-kicker {
+    font-size: 0.76rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .title-main {
+    font-family: var(--serif);
+    font-size: 2.3rem;
+    letter-spacing: 0.16em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .title-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.4rem;
+  }
+
+  .title-blurb {
+    max-width: 540px;
+    margin: 0 auto 1.65rem;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .title-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  /* Ending Banner */
+  .ending-badge {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--teal);
+    padding: 0.3rem 0.72rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .ending-badge.true-ending {
+    background: var(--amber);
+    color: var(--ink);
+  }
+
+  .ending-badge.patchy-ending {
+    background: var(--ink-muted);
+  }
+
+  .ending-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.55rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--cream-border);
+  }
+
+  .primary-btn {
+    padding: 0.8rem 1.4rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--crimson);
+    background: var(--crimson);
+    color: var(--cream);
+    transition: all 0.15s ease;
+    min-height: 46px;
+  }
+
+  .primary-btn:hover {
+    background: var(--crimson-dark);
+    border-color: var(--crimson-dark);
+  }
+
+  .secondary-btn {
+    padding: 0.8rem 1.35rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    transition: all 0.15s ease;
+    min-height: 46px;
+  }
+
+  .secondary-btn:hover {
+    background: var(--cream-warm);
+  }
+
+  /* Desktop Rug Sidebar */
+  .rug-sidebar {
+    display: none;
+  }
+
+  @media (min-width: 980px) {
+    .rug-sidebar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 4.6rem;
+      background: var(--dusk-mid);
+      border: 1px solid rgba(232, 177, 83, 0.28);
+      border-radius: var(--radius);
+      padding: 1.05rem 1rem 1.2rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  .rug-sidebar-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.72rem;
+  }
+
+  .rug-sidebar-title {
+    font-family: var(--serif);
+    font-size: 0.84rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+  }
+
+  .rug-inspect-link {
+    background: none;
+    border: none;
+    color: #C7BAC9;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0.15rem 0.25rem;
+  }
+
+  .rug-inspect-link:hover {
+    color: var(--amber-light);
+  }
+
+  .rug-svg-wrap {
+    width: 100%;
+    max-width: 218px;
+    cursor: pointer;
+  }
+
+  .rug-caption {
+    margin-top: 0.8rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.8rem;
+    color: #B9ADB8;
+    text-align: center;
+    line-height: 1.48;
+  }
+
+  /* Keyboard Hint Footer */
+  .kbd-footer {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 1.25rem 1.6rem;
+    font-size: 0.76rem;
+    color: #938896;
+    text-align: center;
+    line-height: 1.85;
+  }
+
+  .kbd-footer kbd {
+    background: var(--dusk-mid);
+    border: 1px solid rgba(232, 177, 83, 0.28);
+    border-radius: 4px;
+    padding: 0.08rem 0.36rem;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--cream);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 12, 20, 0.86);
+    backdrop-filter: blur(5px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-panel {
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 800px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 66px rgba(0, 0, 0, 0.72);
+    border: 2px solid var(--amber-light);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    background: var(--dusk-mid);
+    color: var(--cream);
+    padding: 0.95rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--amber-light);
+    gap: 1rem;
+  }
+
+  .modal-header h2 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--amber-light);
+    letter-spacing: 0.06em;
+  }
+
+  .modal-close {
+    background: none;
+    border: 1px solid rgba(244, 236, 216, 0.35);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 0.34rem 0.72rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  .modal-close:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+
+  .modal-tabs {
+    display: flex;
+    background: var(--cream-warm);
+    border-bottom: 1.5px solid var(--cream-border);
+    padding: 0 1rem;
+    gap: 0.3rem;
+    overflow-x: auto;
+  }
+
+  .modal-tab {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.75rem 0.95rem;
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .modal-tab.active {
+    color: var(--crimson);
+    border-bottom-color: var(--crimson);
+  }
+
+  .modal-body {
+    padding: 1.3rem;
+    overflow-y: auto;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.82rem;
+  }
+
+  @media (min-width: 600px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .gallery-card {
+    background: var(--cream-warm);
+    border: 1.5px solid var(--cream-border);
+    border-radius: var(--radius-sm);
+    padding: 0.88rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+
+  .gallery-card.locked {
+    opacity: 0.74;
+    background: #E9DFC9;
+    border-style: dashed;
+  }
+
+  .gallery-emblem {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--dusk-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .gallery-card.locked .gallery-emblem {
+    background: #C2B69E;
+  }
+
+  .gallery-card-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--crimson);
+    margin-bottom: 0.22rem;
+  }
+
+  .gallery-card.locked .gallery-card-title {
+    color: var(--ink-muted);
+  }
+
+  .gallery-card-desc {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.44;
+  }
+
+  .pocket-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--cream-border);
+  }
+
+  .pocket-item {
+    background: var(--cream-warm);
+    border: 1px solid var(--cream-border);
+    border-radius: var(--radius-sm);
+    padding: 0.78rem 0.98rem;
+    margin-bottom: 0.62rem;
+  }
+
+  .pocket-item-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.94rem;
+  }
+
+  .pocket-item-note {
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+    margin-top: 0.18rem;
+  }
+
+  .ending-rug-showcase {
+    margin: 1.3rem auto;
+    max-width: 245px;
+    background: var(--dusk-mid);
+    padding: 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--amber-light);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 1.3rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--teal);
+    color: var(--cream);
+    border: 1px solid var(--amber-light);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.54);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.24s ease;
+    z-index: 80;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div id="brand-home" class="brand" title="Return to Title Screen">
+      <span class="brand-title">THE RUG</span>
+      <span class="brand-sub">walk through the story, and wander off it</span>
+    </div>
+    <div class="topbar-controls">
+      <button id="btn-back" class="ui-btn" title="Undo last choice (Z or Backspace)" disabled>&#8592; Back</button>
+      <button id="btn-tone" class="ui-btn" title="Toggle Language Tone (T)">Tone: Classic</button>
+      <button id="btn-audio" class="ui-btn" title="Toggle Sound (M)">Sound: On</button>
+      <button id="btn-archive" class="ui-btn accent" title="Archive: Endings, Side Quests &amp; Pocket Log (E)">Archive (0/14)</button>
+      <button id="btn-restart" class="ui-btn" title="Start a fresh run">New Run</button>
+    </div>
+  </header>
+
+  <!-- Mobile Compact Loom Bar -->
+  <section id="mobile-rug-bar" class="mobile-rug-bar" aria-label="Your woven rug — tap to inspect">
+    <div class="mobile-rug-header">
+      <span class="rug-label">The Loom</span>
+      <span class="mobile-rug-hint">Tap to inspect rug</span>
+    </div>
+    <div id="mobile-rug-container" class="mobile-rug-canvas"></div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="app-shell">
+    <!-- Story Card -->
+    <article id="story-card" class="story-card" aria-live="polite">
+      <div id="art-stage" class="art-stage" aria-hidden="true"></div>
+      <div id="card-body" class="card-body"></div>
+    </article>
+
+    <!-- Desktop Vertical Loom Sidebar -->
+    <aside class="rug-sidebar" aria-label="The Rug">
+      <div class="rug-sidebar-header">
+        <span class="rug-sidebar-title">The Rug</span>
+        <button id="btn-inspect-rug" class="rug-inspect-link" title="Inspect full loom (R)">Inspect (R)</button>
+      </div>
+      <div id="desktop-rug-container" class="rug-svg-wrap" title="Click to inspect full loom"></div>
+      <p id="rug-caption" class="rug-caption"></p>
+    </aside>
+  </main>
+
+  <footer class="kbd-footer">
+    <kbd>1</kbd>–<kbd>4</kbd> or <kbd>&#8593;</kbd><kbd>&#8595;</kbd>+<kbd>Enter</kbd> choose &nbsp;&middot;&nbsp;
+    <kbd>Z</kbd>/<kbd>Backspace</kbd> undo &nbsp;&middot;&nbsp;
+    <kbd>R</kbd> loom &nbsp;&middot;&nbsp;
+    <kbd>E</kbd> archive &nbsp;&middot;&nbsp;
+    <kbd>T</kbd> tone &nbsp;&middot;&nbsp;
+    <kbd>M</kbd> audio
+  </footer>
+
+  <!-- Archive Modal (Endings / Side Quests / Pocket Log) -->
+  <div id="modal-archive" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-archive-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-archive-title">Archive &amp; Pocket Log</h2>
+        <button id="btn-close-archive" class="modal-close">Close</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-tab="endings" role="tab">Endings (<span id="tab-endings-count">0</span>/14)</button>
+        <button class="modal-tab" data-tab="quests" role="tab">Side Quests (<span id="tab-quests-count">0</span>/12)</button>
+        <button class="modal-tab" data-tab="pocket" role="tab">Pocket Log</button>
+      </div>
+      <div id="archive-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Loom Inspector Modal -->
+  <div id="modal-rug" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-rug-title">
+    <div class="modal-panel" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 id="modal-rug-title">The Loom Inspector</h2>
+        <button id="btn-close-rug" class="modal-close">Close</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; align-items:center;">
+        <div id="modal-rug-container" style="width:244px;"></div>
+        <p id="modal-rug-caption" class="rug-caption" style="color:var(--ink-muted); margin-top:0.95rem; font-size:0.88rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================================
+     PERSISTENT STORAGE & TONE ENGINE
+     ========================================================================= */
+  const KEYS = {
+    endings: 'the_rug_endings_v3',
+    quests: 'the_rug_quests_v3',
+    active: 'the_rug_active_run_v3',
+    tone: 'the_rug_tone_v3',
+    mute: 'the_rug_mute_v3'
+  };
+
+  let toneMode = localStorage.getItem(KEYS.tone) || 'classic'; // 'classic' | 'mild'
+  let isMuted = localStorage.getItem(KEYS.mute) === '1';
+
+  function loadList(key) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+
+  function saveToList(key, val) {
+    const list = loadList(key);
+    if (!list.includes(val)) {
+      list.push(val);
+      try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      return true;
+    }
+    return false;
+  }
+
+  function applyTone(text) {
+    if (!text) return '';
+    if (toneMode === 'classic') return text;
+    return text
+      .replace(/\bdamned\b/gi, m => m[0] === 'D' ? 'Darned' : 'darned')
+      .replace(/\bdamn\b/gi, m => m[0] === 'D' ? 'Darn' : 'darn')
+      .replace(/\bhell\b/gi, m => m[0] === 'H' ? 'Heck' : 'heck')
+      .replace(/\bhelluva\b/gi, m => m[0] === 'H' ? 'Heck of a' : 'heck of a')
+      .replace(/\bcrap\b/gi, m => m[0] === 'C' ? 'Junk' : 'junk');
+  }
+
+  /* =========================================================================
+     WEB AUDIO SOUNDSCAPE (PURE SYNTHESIZED, NO EXTERNAL FILES)
+     ========================================================================= */
+  let audioCtx = null;
+  function getAudio() {
+    if (isMuted) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playCue(type) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    try {
+      if (type === 'true_weave') {
+        // Wooden loom-shuttle thump + warm harmonic
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(98, now + 0.085);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.13);
+      } else if (type === 'detour_tap') {
+        // Duller flat-fabric tap
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(122, now);
+        osc.frequency.exponentialRampToValueAtTime(64, now + 0.1);
+        gain.gain.setValueAtTime(0.095, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.13);
+      } else if (type === 'pluck') {
+        // Warm acoustic western guitar pluck (D3)
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(146.83, now);
+        gain.gain.setValueAtTime(0.085, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.28);
+      } else if (type === 'pins') {
+        // Subtle bowling pin rattle
+        [520, 440].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = now + i * 0.045;
+          osc.frequency.setValueAtTime(f, t);
+          osc.frequency.exponentialRampToValueAtTime(185, t + 0.055);
+          gain.gain.setValueAtTime(0.065, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.08);
+        });
+      } else if (type === 'clink') {
+        // Soft bar glass clink
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1320, now);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.24);
+      } else if (type === 'ending') {
+        // Warm western Dmaj9 chord flourish
+        [146.83, 220.0, 277.18, 329.63].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = now + i * 0.075;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.06, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.9);
+        });
+      }
+    } catch (e) {}
+  }
+
+  /* =========================================================================
+     14 COLLECTIBLE ENDINGS & 12 SIDE QUESTS METADATA
+     ========================================================================= */
+  const ENDINGS_META = {
+    1: { id: 1, title: 'The True One: The Whole Rug', art: 'ending_true',
+      epitaph: 'Twenty-four unbroken rows from fringe to fringe. Holds the whole room together.',
+      hint: 'Walk all twenty-four turns without laying down a single plain thread.' },
+    2: { id: 2, title: 'The Short One', art: 's3',
+      epitaph: 'You rolled it up, dropped it by the bins, and moved on. Everyone is fine. Donny is fine.',
+      hint: 'Sometimes the wisest move is to stop caring about floor coverings early.' },
+    3: { id: 3, title: 'The Other Lebowski', art: 's5',
+      epitaph: 'You claimed the name in a damp bathroom and inherited a mansion, a ledger, and a loud butler.',
+      hint: 'What if you simply agreed with the two men waiting in your hallway?' },
+    4: { id: 4, title: 'Gainful Employment', art: 's5',
+      epitaph: 'You shook his hand, ironed a collared shirt, and started Monday at nine sharp.',
+      hint: 'In a grand study, a wealthy man offers unsolicited advice about your future.' },
+    5: { id: 5, title: 'Not My Job', art: 's8',
+      epitaph: 'You slid the pager back across the desk and went home in time for the late movie.',
+      hint: 'When a rich man asks you to carry a heavy bag, you are allowed to decline.' },
+    6: { id: 6, title: 'Toe Truther', art: 's13',
+      epitaph: 'You took the evidence at face value and launched a neighborhood mimeograph newsletter.',
+      hint: 'In the back of a long black car, credulity can carry you far.' },
+    7: { id: 7, title: 'Partner, Da Fino & Associates', art: 'sq_dafino',
+      epitaph: 'Three laps around the same corkboard earned you a laminated badge and half the legroom.',
+      hint: 'A private eye in a very small car always welcomes repeat assistance.' },
+    8: { id: 8, title: 'Opening Night', art: 'sq_marty',
+      epitaph: 'You stepped onstage to show Marty what you meant. The quintet became a sextet starring you.',
+      hint: 'Your landlord takes choreography feedback very, very seriously.' },
+    9: { id: 9, title: 'The Eagles Ending', art: 's18',
+      epitaph: 'You bit your tongue in the back seat and endured every polished guitar harmony all the way home.',
+      hint: 'Late at night in a yellow cab, politeness has a steep musical cost.' },
+    10: { id: 10, title: 'Donny Bowls Tomorrow', art: 'ending_donny',
+      epitaph: 'You noticed the pale set of his jaw and sat him down on the curb. He bowls tomorrow.',
+      hint: 'Notice Donny looking unwell at league night, listen to him, and watch him in the car park.' },
+    11: { id: 11, title: 'The Patron of the Arts', art: 'sq_books',
+      epitaph: 'You doubled down on the wrong charity\'s pledge form and became the toast of the youth orchestra gala.',
+      hint: 'Auditing the foundation\'s books can turn into a surprisingly generous commitment.' },
+    12: { id: 12, title: 'Happy Birthday, Donny', art: 'sq_donny',
+      epitaph: 'You followed his quiet thread all week and opened the folded napkin in his shoe locker.',
+      hint: 'Give Donny the floor across the lanes and the impound lot, then check his locker at the end.' },
+    13: { id: 13, title: 'A Clean Rug, Mostly', art: 's3',
+      epitaph: 'Baking soda became a calling. By Thursday you owned a wet-vac and forgot all about bowling.',
+      hint: 'When scrubbing a ruined rug fails, you can always double down.' },
+    14: { id: 14, title: 'Full Loom, Wrong Room', art: 's24',
+      epitaph: 'All twenty-four rows are down, though a few plain bands crept into the weave.',
+      hint: 'Reach the final bar with at least one detour thread woven into your rug.' }
+  };
+
+  const QUESTS_META = {
+    record: { id: 'record', title: 'The Record Shop', art: 'sq_record',
+      desc: 'One hour debating German synth drums with a nihilist. Nobody bought the LP.' },
+    burkhalter: { id: 'burkhalter', title: 'Burkhalter', art: 'sq_burkhalter',
+      desc: 'A Saturday hearing requiring a witness who refuses Saturdays. Next slot: Saturday.' },
+    dog: { id: 'dog', title: 'The Pet Walter Is Minding', art: 'sq_dog',
+      desc: 'Verified a trembling show-dog\'s Pasadena pedigree while it chewed your shoelace.' },
+    knox: { id: 'knox', title: "Knox's Art Idea", art: 'sq_knox',
+      desc: 'Starred unwittingly in a nine-hour film of yourself waiting to hear the concept.' },
+    marmot: { id: 'marmot', title: "The Marmot's Owner", art: 'sq_marmot',
+      desc: 'Searched behind the radiator with a polite man holding a velvet travel carrier.' },
+    marty: { id: 'marty', title: "Marty's Quintet", art: 'sq_marty',
+      desc: 'Every honest choreography note turned the interpretive dance cycle into a show about you.' },
+    larry: { id: 'larry', title: "Larry's Essay, Marked by Walter", art: 'sq_larry',
+      desc: 'Graded an eighth-grade paper in red ink and tucked it under the wrong wiper.' },
+    treehorn: { id: 'treehorn', title: "Back to Treehorn's", art: 'sq_treehorn',
+      desc: 'Tried on a velvet-lit beige sandal that fit suspiciously well, then left it.' },
+    dafino: { id: 'dafino', title: "Da Fino's Big Case", art: 'sq_dafino',
+      desc: 'Three clues, one corkboard, red yarn leading straight back to your own apartment.' },
+    books: { id: 'books', title: "The Foundation's Books", art: 'sq_books',
+      desc: 'Found fraud on page one, kept reading to page ninety, and pledged to a youth orchestra.' },
+    sarsaparilla: { id: 'sarsaparilla', title: 'A Sarsaparilla Shortage', art: 'sq_sarsaparilla',
+      desc: 'Debated vintage root-extract logistics at the bar and earned a 10-cent voucher.' },
+    donny: { id: 'donny', title: "Donny's Quiet Announcement", art: 'sq_donny',
+      desc: 'Paused long enough to notice Donny trying to tell everybody something all week.' }
+  };
+
+  /* =========================================================================
+     BESPOKE FLAT-VECTOR MID-CENTURY MODERN SVG ARTWORK (WITH SUBTLE MOTION)
+     ========================================================================= */
+  function getSceneSVG(key) {
+    const P = {
+      dusk: '#191621', duskM: '#231F2E', amber: '#D9822B', amberL: '#E8B153',
+      crimson: '#8F2D2D', crimsonD: '#681D1D', teal: '#2B7A78', tealL: '#4AA39F',
+      cream: '#F4ECD8', ink: '#141115', coral: '#C96348', sage: '#6B7F60'
+    };
+
+    const dust = `
+      <g class="anim-dust" fill="${P.amberL}" opacity="0.35">
+        <circle cx="118" cy="64" r="2"/><circle cx="290" cy="48" r="1.5"/><circle cx="498" cy="76" r="2.2"/>
+      </g>
+      <g class="anim-dust-2" fill="${P.cream}" opacity="0.25">
+        <circle cx="195" cy="108" r="1.5"/><circle cx="412" cy="54" r="1.8"/>
+      </g>
+    `;
+
+    const scenes = {
+      title: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="0" y="196" width="640" height="84" fill="${P.duskM}"/>
+        <rect x="145" y="42" width="350" height="194" rx="4" fill="${P.crimson}" stroke="${P.amberL}" stroke-width="4"/>
+        <rect x="165" y="60" width="310" height="158" fill="${P.crimsonD}" stroke="${P.tealL}" stroke-width="2.5"/>
+        <polygon points="320,72 420,139 320,206 220,139" fill="${P.teal}" stroke="${P.amberL}" stroke-width="3.5"/>
+        <polygon points="320,98 378,139 320,180 262,139" fill="${P.amber}"/>
+        <circle cx="320" cy="139" r="12" fill="${P.cream}"/>
+        ${dust}
+      `,
+      s1: `
+        <rect width="640" height="280" fill="#1C2229"/>
+        <rect x="0" y="210" width="640" height="70" fill="${P.duskM}"/>
+        <g class="anim-neon" opacity="0.85">
+          <rect x="52" y="16" width="132" height="8" rx="4" fill="${P.cream}"/>
+          <rect x="254" y="16" width="132" height="8" rx="4" fill="${P.cream}"/>
+          <rect x="456" y="16" width="132" height="8" rx="4" fill="${P.cream}"/>
+        </g>
+        <rect x="28" y="58" width="174" height="152" fill="#25303A" rx="4"/>
+        <line x1="28" y1="104" x2="202" y2="104" stroke="${P.amberL}" stroke-width="3"/>
+        <line x1="28" y1="154" x2="202" y2="154" stroke="${P.amberL}" stroke-width="3"/>
+        <rect x="46" y="74" width="22" height="30" fill="${P.crimson}" rx="2"/>
+        <rect x="78" y="79" width="22" height="25" fill="${P.amber}" rx="2"/>
+        <rect x="112" y="70" width="26" height="34" fill="${P.tealL}" rx="2"/>
+        <rect x="150" y="77" width="32" height="27" fill="${P.cream}" rx="2"/>
+        <g transform="translate(274, 76)">
+          <polygon points="0,32 32,0 64,32" fill="${P.cream}"/>
+          <polygon points="32,0 64,32 82,24 50,-8" fill="#DFD2B8"/>
+          <rect x="0" y="32" width="64" height="104" fill="${P.cream}"/>
+          <rect x="64" y="32" width="18" height="104" fill="#D5C6A8"/>
+          <rect x="0" y="54" width="64" height="34" fill="${P.crimson}"/>
+          <circle cx="32" cy="71" r="10" fill="${P.amberL}"/>
+          <rect x="10" y="100" width="44" height="6" fill="${P.teal}"/>
+        </g>
+        <g transform="translate(406, 128) rotate(-6)">
+          <rect x="0" y="0" width="182" height="84" rx="4" fill="${P.cream}" stroke="${P.teal}" stroke-width="2"/>
+          <rect x="12" y="12" width="50" height="8" fill="${P.teal}" opacity="0.65"/>
+          <line x1="12" y1="42" x2="126" y2="42" stroke="${P.ink}" stroke-width="1.5" opacity="0.5"/>
+          <line x1="12" y1="60" x2="104" y2="60" stroke="${P.ink}" stroke-width="1.5" opacity="0.5"/>
+          <rect x="134" y="28" width="36" height="20" fill="#E6DAC0" stroke="${P.ink}" stroke-width="1"/>
+          <text x="152" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="${P.crimson}" font-weight="bold">69¢</text>
+        </g>
+        ${dust}
+      `,
+      s2: `
+        <rect width="640" height="280" fill="#1C242A"/>
+        <g stroke="#29353D" stroke-width="1.5">
+          <line x1="0" y1="56" x2="640" y2="56"/><line x1="0" y1="112" x2="640" y2="112"/>
+          <line x1="0" y1="168" x2="640" y2="168"/><line x1="0" y1="224" x2="640" y2="224"/>
+          <line x1="80" y1="0" x2="80" y2="280"/><line x1="160" y1="0" x2="160" y2="280"/>
+          <line x1="240" y1="0" x2="240" y2="280"/><line x1="320" y1="0" x2="320" y2="280"/>
+          <line x1="400" y1="0" x2="400" y2="280"/><line x1="480" y1="0" x2="480" y2="280"/>
+          <line x1="560" y1="0" x2="560" y2="280"/>
+        </g>
+        <polygon points="80,280 138,90 205,90 238,280" fill="${P.ink}" opacity="0.76"/>
+        <polygon points="405,280 442,76 516,76 562,280" fill="${P.ink}" opacity="0.76"/>
+        <rect x="275" y="135" width="90" height="16" rx="4" fill="${P.cream}"/>
+        <path d="M285 151 Q320 205 355 151 Z" fill="#DFD3BC"/>
+        <rect x="312" y="190" width="16" height="90" fill="#C9BC9E"/>
+        <path d="M320 135 L320 104 Q320 92 336 92" fill="none" stroke="${P.amberL}" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="336" cy="112" r="5" fill="${P.tealL}" class="anim-float"/>
+      `,
+      s3: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <g stroke="#342E42" stroke-width="2">
+          <line x1="0" y1="45" x2="640" y2="45"/><line x1="0" y1="90" x2="640" y2="90"/>
+          <line x1="0" y1="135" x2="640" y2="135"/><line x1="0" y1="180" x2="640" y2="180"/>
+          <line x1="0" y1="225" x2="640" y2="225"/>
+        </g>
+        <g transform="translate(115, 42)">
+          <rect x="0" y="0" width="410" height="196" fill="${P.crimson}" rx="3"/>
+          <rect x="14" y="14" width="382" height="168" fill="none" stroke="${P.amberL}" stroke-width="4"/>
+          <rect x="28" y="28" width="354" height="140" fill="${P.crimsonD}" stroke="${P.teal}" stroke-width="3"/>
+          <polygon points="205,42 295,98 205,154 115,98" fill="${P.teal}" stroke="${P.amberL}" stroke-width="3"/>
+          <polygon points="205,64 255,98 205,132 155,98" fill="${P.amber}"/>
+          <ellipse cx="268" cy="122" rx="68" ry="34" fill="#231D15" opacity="0.72"/>
+        </g>
+        ${dust}
+      `,
+      s4: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <g class="anim-neon">
+          <rect x="190" y="18" width="260" height="36" rx="18" fill="none" stroke="${P.amberL}" stroke-width="3"/>
+          <circle cx="215" cy="36" r="5" fill="${P.coral}"/><circle cx="425" cy="36" r="5" fill="${P.coral}"/>
+        </g>
+        <polygon points="210,80 430,80 560,280 80,280" fill="${P.amberL}"/>
+        <polygon points="180,80 210,80 80,280 35,280" fill="${P.duskM}"/>
+        <polygon points="430,80 460,80 605,280 560,280" fill="${P.duskM}"/>
+        <g fill="${P.crimson}">
+          <polygon points="320,165 312,185 328,185"/>
+          <polygon points="275,180 267,200 283,200"/>
+          <polygon points="365,180 357,200 373,200"/>
+        </g>
+        <g fill="${P.cream}" stroke="${P.crimson}" stroke-width="1.5">
+          <ellipse cx="320" cy="86" rx="5" ry="12"/><ellipse cx="305" cy="82" rx="5" ry="12"/>
+          <ellipse cx="335" cy="82" rx="5" ry="12"/><ellipse cx="290" cy="78" rx="5" ry="12"/>
+          <ellipse cx="350" cy="78" rx="5" ry="12"/>
+        </g>
+        <circle cx="230" cy="232" r="34" fill="${P.teal}"/>
+        <circle cx="222" cy="218" r="3.5" fill="${P.ink}"/><circle cx="234" cy="216" r="3.5" fill="${P.ink}"/><circle cx="228" cy="228" r="3.5" fill="${P.ink}"/>
+      `,
+      s5: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <path d="M110,240 L110,95 A65,65 0 0,1 240,95 L240,240 Z" fill="#355259"/>
+        <path d="M255,240 L255,95 A65,65 0 0,1 385,95 L385,240 Z" fill="#3F6068"/>
+        <path d="M400,240 L400,95 A65,65 0 0,1 530,95 L530,240 Z" fill="#355259"/>
+        <g stroke="${P.duskM}" stroke-width="4">
+          <line x1="175" y1="30" x2="175" y2="240"/><line x1="320" y1="30" x2="320" y2="240"/>
+          <line x1="465" y1="30" x2="465" y2="240"/><line x1="110" y1="150" x2="530" y2="150"/>
+        </g>
+        <rect x="0" y="220" width="640" height="60" fill="${P.cream}" opacity="0.92"/>
+        <rect x="210" y="232" width="220" height="24" rx="12" fill="${P.crimson}" stroke="${P.amberL}" stroke-width="3"/>
+        ${dust}
+      `,
+      s6: `
+        <rect width="640" height="280" fill="#E8C688"/>
+        <circle cx="520" cy="64" r="38" fill="${P.coral}" opacity="0.88"/>
+        <rect x="0" y="135" width="640" height="145" fill="${P.cream}"/>
+        <polygon points="70,155 570,155 615,270 25,270" fill="${P.tealL}" stroke="${P.teal}" stroke-width="4"/>
+        <g class="anim-shimmer" stroke="${P.cream}" stroke-width="2" opacity="0.6">
+          <line x1="110" y1="180" x2="210" y2="180"/><line x1="410" y1="215" x2="520" y2="215"/>
+          <line x1="150" y1="242" x2="265" y2="242"/>
+        </g>
+        <g class="anim-float">
+          <rect x="235" y="192" width="150" height="44" rx="14" fill="${P.amber}" stroke="${P.crimson}" stroke-width="2"/>
+          <rect x="242" y="198" width="26" height="32" rx="6" fill="${P.cream}"/>
+        </g>
+      `,
+      s7: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="0" y="175" width="640" height="105" fill="${P.amberL}"/>
+        <rect x="0" y="168" width="640" height="12" fill="${P.crimson}"/>
+        <path d="M235,235 Q250,158 310,164 Q355,168 352,212 L255,245 Z" fill="${P.teal}" stroke="${P.cream}" stroke-width="3"/>
+        <rect x="190" y="26" width="260" height="92" rx="8" fill="${P.duskM}" stroke="${P.amberL}" stroke-width="3"/>
+        <text x="320" y="64" text-anchor="middle" font-family="monospace" font-size="20" fill="${P.amberL}">FRAME 8 — ZERO</text>
+        <text x="320" y="98" text-anchor="middle" font-family="monospace" font-size="15" fill="${P.coral}" class="anim-neon">FOUL LINE</text>
+      `,
+      s8: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="0" y="195" width="640" height="85" fill="#3B2B22"/>
+        <rect x="165" y="96" width="190" height="118" rx="8" fill="#4A2E20" stroke="${P.amberL}" stroke-width="3"/>
+        <path d="M230,96 L230,78 Q260,68 290,78 L290,96" fill="none" stroke="${P.amberL}" stroke-width="5"/>
+        <g transform="translate(415, 130)">
+          <rect x="0" y="0" width="88" height="62" rx="10" fill="#22252A" stroke="${P.tealL}" stroke-width="2.5"/>
+          <rect x="12" y="12" width="64" height="22" rx="3" fill="#7FA682"/>
+          <text x="44" y="27" text-anchor="middle" font-family="monospace" font-size="12" fill="#1A261B" class="anim-neon">CALL NOW</text>
+        </g>
+      `,
+      s9: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <circle cx="95" cy="52" r="2.5" fill="${P.cream}"/><circle cx="485" cy="48" r="3" fill="${P.amberL}"/>
+        <g class="anim-float">
+          <path d="M165,140 Q320,95 475,140 Q320,185 165,140 Z" fill="${P.crimson}" stroke="${P.amberL}" stroke-width="3"/>
+          <path d="M215,140 Q320,115 425,140 Q320,165 215,140 Z" fill="${P.teal}"/>
+        </g>
+        <rect x="40" y="210" width="45" height="70" fill="${P.duskM}"/><rect x="110" y="190" width="60" height="90" fill="#2B2640"/>
+        <rect x="460" y="185" width="55" height="95" fill="#2B2640"/><rect x="535" y="205" width="65" height="75" fill="${P.duskM}"/>
+      `,
+      s10: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="0" y="185" width="640" height="95" fill="${P.duskM}"/>
+        <line x1="0" y1="232" x2="640" y2="232" stroke="${P.amberL}" stroke-width="4" stroke-dasharray="28 20"/>
+        <rect x="0" y="172" width="640" height="10" fill="#4D465A"/>
+        <polygon points="0,195 210,165 210,235 0,255" fill="${P.amberL}" class="anim-beam"/>
+        <g transform="translate(265, 86) rotate(-18)">
+          <rect x="0" y="0" width="115" height="62" rx="18" fill="${P.cream}" stroke="${P.ink}" stroke-width="2.5"/>
+          <rect x="24" y="0" width="16" height="62" fill="${P.crimson}"/><rect x="75" y="0" width="16" height="62" fill="${P.crimson}"/>
+        </g>
+      `,
+      s11: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <polygon points="140,280 220,120 420,120 500,280" fill="${P.duskM}"/>
+        <line x1="140" y1="280" x2="220" y2="120" stroke="${P.amberL}" stroke-width="5"/>
+        <line x1="500" y1="280" x2="420" y2="120" stroke="${P.amberL}" stroke-width="5"/>
+        <g transform="translate(278, 150) rotate(6)">
+          <rect x="0" y="0" width="82" height="96" rx="4" fill="${P.cream}" stroke="${P.teal}" stroke-width="2"/>
+          <rect x="0" y="0" width="82" height="16" fill="${P.teal}"/>
+        </g>
+        ${dust}
+      `,
+      s12: `
+        <rect width="640" height="280" fill="#EFE4CC"/>
+        <polygon points="180,0 460,0 560,280 80,280" fill="#FFF8E8" opacity="0.72"/>
+        <polygon points="120,185 520,185 580,265 60,265" fill="#FFFFFF" stroke="${P.ink}" stroke-width="2"/>
+        <circle cx="240" cy="220" r="22" fill="${P.crimson}"/><circle cx="330" cy="230" r="30" fill="${P.teal}"/><circle cx="420" cy="212" r="18" fill="${P.amber}"/>
+        <line x1="320" y1="0" x2="320" y2="115" stroke="${P.ink}" stroke-width="3"/>
+        <rect x="295" y="115" width="50" height="14" rx="4" fill="${P.crimson}"/>
+      `,
+      s13: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="130" y="34" width="380" height="115" rx="14" fill="${P.duskM}" stroke="${P.amberL}" stroke-width="3"/>
+        <circle cx="190" cy="95" r="8" fill="${P.amberL}" opacity="0.7"/><circle cx="410" cy="98" r="7" fill="${P.tealL}" opacity="0.7"/>
+        <rect x="0" y="178" width="640" height="102" fill="#2A1E24"/>
+        <g transform="translate(260, 198) rotate(-4)">
+          <rect x="0" y="0" width="120" height="58" rx="4" fill="${P.cream}" stroke="${P.crimson}" stroke-width="2"/>
+          <polygon points="0,0 60,34 120,0" fill="#E6D6B8" stroke="${P.crimson}" stroke-width="1.5"/>
+          <circle cx="60" cy="34" r="7" fill="${P.sage}"/>
+        </g>
+      `,
+      s14: `
+        <rect width="640" height="280" fill="#1E262B"/>
+        <circle cx="115" cy="95" r="42" fill="${P.amberL}" opacity="0.18" class="anim-beam"/>
+        <rect x="108" y="96" width="14" height="36" fill="${P.cream}"/><ellipse cx="115" cy="88" rx="4" ry="8" fill="${P.amberL}"/>
+        <path d="M165,155 L485,155 Q480,235 425,235 L225,235 Q170,235 165,155 Z" fill="${P.cream}" stroke="${P.teal}" stroke-width="3"/>
+        <circle cx="240" cy="146" r="14" fill="#FFFFFF" opacity="0.8"/><circle cx="265" cy="142" r="18" fill="#FFFFFF" opacity="0.85"/>
+        <g transform="translate(445, 118)">
+          <ellipse cx="22" cy="24" rx="18" ry="13" fill="#594335"/><circle cx="38" cy="18" r="8" fill="#594335"/>
+          <circle cx="41" cy="16" r="2" fill="${P.cream}"/>
+        </g>
+      `,
+      s15: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="0" y="0" width="640" height="145" fill="#322B3E"/>
+        <g transform="translate(105, 85) rotate(-8)">
+          <rect x="0" y="0" width="120" height="145" fill="${P.cream}" stroke="${P.ink}" stroke-width="2"/>
+          <text x="82" y="122" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="${P.crimson}">D-</text>
+        </g>
+        <g transform="translate(275, 155)">
+          <path d="M20,55 L55,20 L185,18 L245,45 L275,55 L275,78 L10,78 L10,58 Z" fill="${P.crimson}" stroke="${P.amberL}" stroke-width="2"/>
+          <circle cx="68" cy="78" r="20" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"/>
+          <circle cx="220" cy="78" r="20" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"/>
+        </g>
+      `,
+      s16: `
+        <rect width="640" height="280" fill="#18222C"/>
+        <circle cx="490" cy="68" r="30" fill="${P.cream}" opacity="0.88"/>
+        <rect x="0" y="165" width="640" height="115" fill="#213542"/>
+        <line x1="360" y1="196" x2="540" y2="196" stroke="${P.tealL}" stroke-width="2" class="anim-shimmer"/>
+        <rect x="0" y="0" width="280" height="36" fill="${P.duskM}"/><rect x="240" y="36" width="14" height="244" fill="${P.duskM}"/>
+        <g transform="translate(295, 128)">
+          <rect x="0" y="20" width="56" height="72" rx="4" fill="#E8DFC8" opacity="0.9" stroke="${P.cream}" stroke-width="2"/>
+          <rect x="4" y="42" width="48" height="46" fill="#B58D63"/>
+          <line x1="48" y1="6" x2="26" y2="70" stroke="${P.coral}" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      `,
+      s17: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <circle cx="320" cy="140" r="115" fill="none" stroke="${P.amberL}" stroke-width="2" stroke-dasharray="10 8"/>
+        <circle cx="320" cy="140" r="78" fill="none" stroke="${P.tealL}" stroke-width="2"/>
+        <g fill="${P.cream}" class="anim-float">
+          <ellipse cx="320" cy="52" rx="8" ry="20"/><ellipse cx="408" cy="140" rx="20" ry="8"/>
+          <ellipse cx="320" cy="228" rx="8" ry="20"/><ellipse cx="232" cy="140" rx="20" ry="8"/>
+        </g>
+        <circle cx="320" cy="140" r="40" fill="${P.amber}"/>
+        <circle cx="310" cy="128" r="5" fill="${P.dusk}"/><circle cx="326" cy="126" r="5" fill="${P.dusk}"/><circle cx="318" cy="142" r="5" fill="${P.dusk}"/>
+      `,
+      s18: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="0" y="0" width="640" height="120" fill="#4A2E3C"/>
+        <rect x="0" y="120" width="640" height="60" fill="${P.coral}" opacity="0.76"/>
+        <g class="anim-palm">
+          <path d="M90,180 L98,70 M98,70 Q65,55 45,75 M98,70 Q130,55 150,78 M98,70 Q70,40 55,48" stroke="${P.ink}" stroke-width="5" fill="none"/>
+        </g>
+        <rect x="0" y="180" width="640" height="100" fill="${P.dusk}"/>
+        <g transform="translate(215, 148)">
+          <path d="M20,44 L55,14 L155,14 L190,44 L225,48 L225,78 L0,78 L0,48 Z" fill="${P.amberL}"/>
+          <rect x="85" y="2" width="40" height="12" rx="3" fill="${P.cream}"/>
+          <circle cx="52" cy="78" r="18" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"/>
+          <circle cx="176" cy="78" r="18" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"/>
+        </g>
+      `,
+      s19: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="210" y="75" width="220" height="165" fill="#3B2B2B" stroke="${P.amberL}" stroke-width="3"/>
+        <path d="M250,240 L250,145 A70,70 0 0,1 390,145 L390,240 Z" fill="${P.dusk}"/>
+        <path d="M295,235 Q320,165 345,235 Z" fill="${P.coral}" class="anim-beam"/>
+        <path d="M308,235 Q320,192 332,235 Z" fill="${P.amberL}"/>
+        <rect x="75" y="175" width="95" height="65" rx="8" fill="${P.teal}" stroke="${P.cream}" stroke-width="2"/>
+      `,
+      s20: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="0" y="185" width="640" height="95" fill="${P.duskM}"/>
+        <g transform="translate(210, 132)">
+          <path d="M30,45 L60,12 L145,12 L172,45 L195,48 L195,78 L10,78 L10,50 Z" fill="${P.tealL}" stroke="${P.cream}" stroke-width="2"/>
+          <rect x="65" y="20" width="34" height="22" fill="#1D262A"/><rect x="108" y="20" width="32" height="22" fill="#1D262A"/>
+          <circle cx="52" cy="78" r="16" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"/>
+          <circle cx="152" cy="78" r="16" fill="${P.ink}" stroke="${P.cream}" stroke-width="3"/>
+        </g>
+        <circle cx="490" cy="95" r="32" fill="none" stroke="${P.amberL}" stroke-width="5"/>
+        <line x1="513" y1="118" x2="544" y2="149" stroke="${P.amberL}" stroke-width="7" stroke-linecap="round"/>
+      `,
+      s21: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="90" y="40" width="460" height="20" fill="${P.amber}"/>
+        <rect x="115" y="60" width="410" height="190" fill="${P.duskM}"/>
+        <rect x="265" y="78" width="110" height="128" fill="${P.dusk}" stroke="${P.amberL}" stroke-width="4"/>
+        <circle cx="320" cy="126" r="22" fill="${P.crimson}"/>
+        <path d="M286,192 Q320,156 354,192 Z" fill="${P.crimson}"/>
+      `,
+      s22: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <polygon points="320,30 140,280 500,280" fill="${P.amberL}" class="anim-beam"/>
+        <rect x="315" y="20" width="10" height="24" fill="${P.amberL}"/>
+        <rect x="0" y="210" width="640" height="70" fill="${P.duskM}"/>
+        <circle cx="295" cy="242" r="7" fill="${P.amberL}"/><circle cx="318" cy="248" r="5" fill="${P.cream}"/><circle cx="342" cy="240" r="6" fill="${P.amberL}"/>
+      `,
+      s23: `
+        <rect width="640" height="280" fill="#35505C"/>
+        <rect x="0" y="150" width="640" height="130" fill="#213C47"/>
+        <polygon points="0,195 250,185 310,280 0,280" fill="#4A3D34"/>
+        <g transform="translate(185, 130)">
+          <rect x="0" y="0" width="46" height="58" rx="4" fill="${P.crimson}" stroke="${P.cream}" stroke-width="2"/>
+          <rect x="0" y="16" width="46" height="18" fill="${P.amberL}"/>
+        </g>
+        <path d="M265,125 Q350,105 445,120" fill="none" stroke="${P.cream}" stroke-width="2.5" opacity="0.65" stroke-dasharray="12 8" class="anim-shimmer"/>
+      `,
+      s24: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="0" y="185" width="640" height="95" fill="#3B271F"/>
+        <rect x="0" y="178" width="640" height="12" fill="${P.amber}"/>
+        <g class="anim-fan" opacity="0.35">
+          <line x1="270" y1="64" x2="370" y2="64" stroke="${P.amberL}" stroke-width="4"/>
+          <line x1="320" y1="14" x2="320" y2="114" stroke="${P.amberL}" stroke-width="4"/>
+        </g>
+        <line x1="320" y1="0" x2="320" y2="55" stroke="${P.amberL}" stroke-width="3"/>
+        <path d="M275,85 L365,85 L345,55 L295,55 Z" fill="${P.crimson}" stroke="${P.amberL}" stroke-width="2"/>
+        <polygon points="275,85 365,85 450,185 190,185" fill="${P.amberL}" opacity="0.14"/>
+        <rect x="298" y="128" width="30" height="50" rx="3" fill="${P.cream}" opacity="0.88"/>
+        <rect x="302" y="138" width="22" height="36" fill="#7A3E1D"/>
+        <ellipse cx="440" cy="172" rx="48" ry="8" fill="#594335"/>
+        <path d="M412,170 Q440,126 468,170 Z" fill="#594335"/>
+        ${dust}
+      `,
+      sq_record: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <circle cx="320" cy="140" r="95" fill="${P.ink}" stroke="${P.amberL}" stroke-width="3"/>
+        <circle cx="320" cy="140" r="70" fill="none" stroke="#362C38" stroke-width="1.5"/>
+        <circle cx="320" cy="140" r="30" fill="${P.crimson}"/><circle cx="320" cy="140" r="6" fill="${P.cream}"/>
+      `,
+      sq_dog: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="130" y="65" width="165" height="165" rx="6" fill="${P.cream}" stroke="${P.crimson}" stroke-width="3"/>
+        <rect x="148" y="92" width="128" height="10" fill="${P.teal}"/><rect x="148" y="118" width="108" height="8" fill="${P.ink}" opacity="0.4"/>
+        <circle cx="430" cy="172" r="34" fill="${P.amberL}"/><circle cx="458" cy="152" r="20" fill="${P.amberL}"/>
+        <circle cx="465" cy="148" r="3" fill="${P.ink}"/><polygon points="444,136 452,120 460,136" fill="${P.amber}"/>
+      `,
+      sq_burkhalter: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="180" y="38" width="280" height="204" rx="6" fill="${P.cream}" stroke="${P.crimson}" stroke-width="4"/>
+        <rect x="180" y="38" width="280" height="44" fill="${P.crimson}"/>
+        <text x="320" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="${P.cream}" font-weight="bold">SATURDAY</text>
+        <circle cx="415" cy="162" r="20" fill="none" stroke="${P.crimson}" stroke-width="4"/>
+      `,
+      sq_sarsaparilla: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="278" y="62" width="84" height="168" rx="14" fill="#6E391B" stroke="${P.amberL}" stroke-width="3"/>
+        <rect x="298" y="34" width="44" height="32" fill="#6E391B" stroke="${P.amberL}" stroke-width="2"/>
+        <rect x="282" y="114" width="76" height="54" fill="${P.cream}"/>
+        <text x="320" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="${P.crimson}" font-weight="bold">10¢ OFF</text>
+      `,
+      sq_knox: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <line x1="320" y1="145" x2="260" y2="260" stroke="${P.cream}" stroke-width="4"/>
+        <line x1="320" y1="145" x2="380" y2="260" stroke="${P.cream}" stroke-width="4"/>
+        <rect x="275" y="92" width="90" height="56" rx="6" fill="${P.duskM}" stroke="${P.amberL}" stroke-width="2.5"/>
+        <circle cx="295" cy="112" r="6" fill="#E03E3E" class="anim-neon"/>
+        <text x="334" y="116" text-anchor="middle" font-family="monospace" font-size="13" fill="${P.cream}">09:00</text>
+      `,
+      sq_marmot: `
+        <rect width="640" height="280" fill="#212829"/>
+        <rect x="210" y="96" width="220" height="120" rx="14" fill="${P.crimson}" stroke="${P.amberL}" stroke-width="3"/>
+        <rect x="245" y="122" width="150" height="68" rx="6" fill="${P.dusk}"/>
+        <line x1="275" y1="122" x2="275" y2="190" stroke="${P.amberL}" stroke-width="3"/>
+        <line x1="320" y1="122" x2="320" y2="190" stroke="${P.amberL}" stroke-width="3"/>
+        <line x1="365" y1="122" x2="365" y2="190" stroke="${P.amberL}" stroke-width="3"/>
+      `,
+      sq_larry: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="210" y="34" width="220" height="212" rx="4" fill="${P.cream}" stroke="${P.ink}" stroke-width="2"/>
+        <line x1="235" y1="74" x2="405" y2="74" stroke="${P.ink}" stroke-width="2" opacity="0.4"/>
+        <line x1="235" y1="104" x2="385" y2="104" stroke="${P.ink}" stroke-width="2" opacity="0.4"/>
+        <line x1="235" y1="134" x2="395" y2="134" stroke="${P.ink}" stroke-width="2" opacity="0.4"/>
+        <text x="360" y="212" font-family="Georgia,serif" font-size="44" font-weight="bold" fill="${P.crimson}">B-</text>
+      `,
+      sq_marty: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <polygon points="320,0 180,260 460,260" fill="${P.amberL}" opacity="0.22" class="anim-beam"/>
+        <rect x="0" y="230" width="640" height="50" fill="#3B2922"/>
+        <path d="M270,195 Q320,105 370,195" fill="none" stroke="${P.tealL}" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="320" cy="122" r="12" fill="${P.cream}"/>
+      `,
+      sq_treehorn: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <polygon points="320,0 220,220 420,220" fill="${P.cream}" opacity="0.16" class="anim-beam"/>
+        <rect x="255" y="195" width="130" height="85" fill="${P.cream}" stroke="${P.amberL}" stroke-width="2"/>
+        <ellipse cx="320" cy="184" rx="46" ry="12" fill="#8C5A3C"/>
+        <path d="M292,182 Q320,152 348,182" fill="none" stroke="#5E3A24" stroke-width="6"/>
+      `,
+      sq_dafino: `
+        <rect width="640" height="280" fill="#332722"/>
+        <rect x="110" y="30" width="420" height="220" rx="6" fill="#A67C52" stroke="#593D28" stroke-width="6"/>
+        <rect x="150" y="62" width="64" height="72" fill="${P.cream}"/><rect x="420" y="68" width="72" height="56" fill="${P.cream}"/>
+        <rect x="285" y="150" width="66" height="68" fill="${P.tealL}"/>
+        <line x1="182" y1="70" x2="318" y2="158" stroke="${P.crimson}" stroke-width="3"/>
+        <line x1="456" y1="76" x2="318" y2="158" stroke="${P.crimson}" stroke-width="3"/>
+        <line x1="182" y1="70" x2="456" y2="76" stroke="${P.crimson}" stroke-width="3"/>
+      `,
+      sq_books: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="135" y="55" width="230" height="170" rx="4" fill="${P.cream}" stroke="${P.crimson}" stroke-width="3"/>
+        <line x1="250" y1="55" x2="250" y2="225" stroke="${P.crimson}" stroke-width="2"/>
+        <rect x="405" y="88" width="95" height="135" rx="8" fill="#32383A" stroke="${P.amberL}" stroke-width="2"/>
+        <rect x="418" y="102" width="69" height="24" fill="#8AA88E"/>
+      `,
+      sq_donny: `
+        <rect width="640" height="280" fill="${P.duskM}"/>
+        <rect x="0" y="190" width="640" height="90" fill="#3B2C24"/>
+        <g transform="translate(260, 95) rotate(-5)">
+          <rect x="0" y="0" width="120" height="82" rx="4" fill="${P.cream}" stroke="${P.amberL}" stroke-width="3"/>
+          <circle cx="90" cy="41" r="14" fill="${P.teal}"/>
+        </g>
+        ${dust}
+      `,
+      ending_true: `
+        <rect width="640" height="280" fill="${P.dusk}"/>
+        <rect x="120" y="34" width="400" height="212" fill="${P.crimson}" stroke="${P.amberL}" stroke-width="5"/>
+        <rect x="142" y="54" width="356" height="172" fill="${P.crimsonD}" stroke="${P.tealL}" stroke-width="3"/>
+        <polygon points="320,66 430,140 320,214 210,140" fill="${P.teal}" stroke="${P.amberL}" stroke-width="4"/>
+        <polygon points="320,96 382,140 320,184 258,140" fill="${P.amber}"/>
+        <circle cx="320" cy="140" r="14" fill="${P.cream}"/>
+        ${dust}
+      `,
+      ending_donny: `
+        <rect width="640" height="280" fill="#1E282E"/>
+        <rect x="0" y="185" width="640" height="95" fill="${P.amberL}"/>
+        <rect x="235" y="112" width="44" height="74" rx="4" fill="#BFE2E6" stroke="${P.cream}" stroke-width="2.5"/>
+        <g transform="translate(325, 118) rotate(5)">
+          <rect x="0" y="0" width="102" height="68" rx="4" fill="${P.cream}" stroke="${P.crimson}" stroke-width="2.5"/>
+          <circle cx="51" cy="34" r="14" fill="${P.amber}"/>
+        </g>
+      `
+    };
+
+    const inner = scenes[key] || scenes.s24;
+    return `<svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  }
+
+  /* =========================================================================
+     LIVE-WOVEN 24-ROW PERSIAN RUG RENDERER (LOOM + FRINGE + WARP THREADS)
+     ========================================================================= */
+  function renderRugSVG(rows, orientation = 'vertical') {
+    const total = 24;
+    if (orientation === 'horizontal') {
+      const w = 360, h = 46, fringeW = 14, innerW = w - fringeW * 2, colW = innerW / total;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg">`;
+      for (let y = 6; y < h - 4; y += 5) {
+        svg += `<line x1="2" y1="${y}" x2="${fringeW}" y2="${y}" stroke="#E6DAC0" stroke-width="1.5"/>`;
+        svg += `<line x1="${w - fringeW}" y1="${y}" x2="${w - 2}" y2="${y}" stroke="#E6DAC0" stroke-width="1.5"/>`;
+      }
+      svg += `<rect x="${fringeW}" y="3" width="${innerW}" height="${h - 6}" fill="#1E1A26" stroke="#E8B153" stroke-width="1.5"/>`;
+      for (let i = 0; i < total; i++) {
+        const x = fringeW + i * colW, type = rows[i];
+        if (!type) {
+          svg += `<rect x="${x + 0.5}" y="5" width="${colW - 1}" height="${h - 10}" fill="#282334" opacity="0.65"/>`;
+        } else if (type === 'detour') {
+          svg += `<rect x="${x}" y="4" width="${colW}" height="${h - 8}" fill="#CFC5B0"/>`;
+        } else {
+          const isMed = i >= 7 && i <= 16;
+          svg += `<rect x="${x}" y="4" width="${colW}" height="${h - 8}" fill="${i % 2 === 0 ? '#8F2D2D' : '#6E2020'}"/>`;
+          svg += `<rect x="${x}" y="4" width="${colW}" height="5" fill="#1F2C40"/>`;
+          svg += `<rect x="${x}" y="${h - 9}" width="${colW}" height="5" fill="#1F2C40"/>`;
+          svg += `<rect x="${x + colW * 0.24}" y="${isMed ? 12 : 16}" width="${colW * 0.52}" height="${isMed ? 22 : 14}" fill="#E8B153"/>`;
+          if (isMed && i % 2 === 0) svg += `<circle cx="${x + colW / 2}" cy="${h / 2}" r="2.2" fill="#F4ECD8"/>`;
+        }
+      }
+      return svg + `</svg>`;
+    }
+
+    const w = 216, h = 442, fringeH = 18, bodyH = h - fringeH * 2, rowH = bodyH / total;
+    let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" xmlns="http://www.w3.org/2000/svg">`;
+    // Top & bottom fringe tassels
+    for (let x = 14; x <= w - 14; x += 6) {
+      svg += `<line x1="${x}" y1="2" x2="${x}" y2="${fringeH}" stroke="#E6DAC0" stroke-width="1.6" stroke-linecap="round"/>`;
+      svg += `<line x1="${x}" y1="${h - fringeH}" x2="${x}" y2="${h - 2}" stroke="#E6DAC0" stroke-width="1.6" stroke-linecap="round"/>`;
+    }
+    // Wooden loom frame
+    svg += `<rect x="8" y="${fringeH}" width="${w - 16}" height="${bodyH}" fill="#191621" stroke="#E8B153" stroke-width="2"/>`;
+    // Faint vertical warp threads across unwoven loom
+    for (let x = 22; x <= w - 22; x += 14) {
+      svg += `<line x1="${x}" y1="${fringeH + 2}" x2="${x}" y2="${h - fringeH - 2}" stroke="#352F45" stroke-width="1"/>`;
+    }
+
+    for (let i = 0; i < total; i++) {
+      const y = fringeH + i * rowH, type = rows[i];
+      if (!type) {
+        svg += `<line x1="14" y1="${y + rowH / 2}" x2="${w - 14}" y2="${y + rowH / 2}" stroke="#322C40" stroke-width="0.9" stroke-dasharray="2 6"/>`;
+      } else if (type === 'detour') {
+        svg += `<rect x="9" y="${y}" width="${w - 18}" height="${rowH}" fill="#CFC5B0"/>`;
+        svg += `<line x1="9" y1="${y}" x2="${w - 9}" y2="${y}" stroke="#B8AD97" stroke-width="0.8"/>`;
+      } else {
+        const bg = i % 2 === 0 ? '#8F2D2D' : '#6E2020';
+        svg += `<rect x="9" y="${y}" width="${w - 18}" height="${rowH}" fill="${bg}"/>`;
+        svg += `<rect x="9" y="${y}" width="16" height="${rowH}" fill="#1F2C40"/>`;
+        svg += `<rect x="${w - 25}" y="${y}" width="16" height="${rowH}" fill="#1F2C40"/>`;
+        svg += `<rect x="25" y="${y}" width="4" height="${rowH}" fill="#E8B153"/>`;
+        svg += `<rect x="${w - 29}" y="${y}" width="4" height="${rowH}" fill="#E8B153"/>`;
+        svg += `<circle cx="17" cy="${y + rowH / 2}" r="2.2" fill="#F4ECD8"/>`;
+        svg += `<circle cx="${w - 17}" cy="${y + rowH / 2}" r="2.2" fill="#F4ECD8"/>`;
+
+        const cy = y + rowH / 2, dist = Math.abs(i - 11.5);
+        if (dist < 5) {
+          const span = Math.max(15, (5 - dist) * 14.5);
+          svg += `<polygon points="${108 - span},${cy} 108,${y + 2} ${108 + span},${cy} 108,${y + rowH - 2}" fill="#2B7A78" stroke="#E8B153" stroke-width="1.2"/>`;
+          svg += `<polygon points="${108 - span * 0.45},${cy} 108,${y + 4.5} ${108 + span * 0.45},${cy} 108,${y + rowH - 4.5}" fill="#E8B153"/>`;
+          if (dist < 1.5) svg += `<circle cx="108" cy="${cy}" r="2.7" fill="#F4ECD8"/>`;
+        } else if (i === 0 || i === 23) {
+          for (let dx = 38; dx <= 178; dx += 16) {
+            svg += `<polygon points="${dx},${y + 3} ${dx + 6},${cy} ${dx},${y + rowH - 3} ${dx - 6},${cy}" fill="#E8B153"/>`;
+          }
+        } else {
+          const cols = i % 2 === 0 ? [50, 84, 132, 166] : [66, 108, 150];
+          cols.forEach(cx => {
+            svg += `<polygon points="${cx},${y + 3} ${cx + 7},${cy} ${cx},${y + rowH - 3} ${cx - 7},${cy}" fill="#E8B153"/>`;
+            svg += `<circle cx="${cx}" cy="${cy}" r="1.9" fill="#4AA39F"/>`;
+          });
+        }
+      }
+    }
+    return svg + `</svg>`;
+  }
+
+  /* =========================================================================
+     DYNAMIC STRANGER BRIDGES (SMOOTHS ALL 4 BIG JUMPS + EVERY RE-ENTRY)
+     ========================================================================= */
+  const BRIDGES = {
+    s1: {
+      start: 'Pull up a stool, friend. Every yarn worth telling starts somewhere small—usually under a buzzing fluorescent tube at eleven at night.'
+    },
+    s2: {
+      fromTrue: 'He signed that sixty-nine-cent cheque with a flourish, strolled home under the palms, and never once suspected his evening had already gone sideways.',
+      'fromDetour:s1': 'Empty-handed and a little annoyed at his own fridge, he shuffled back up his front steps—only to hear footsteps that did not belong to him.'
+    },
+    s3: {
+      fromTrue: 'Once the two visitors figured out they had the wrong address, they still felt obliged to leave a parting signature on the living-room floor.',
+      'fromDetour:s2': 'Even with a crumpled grocery-receipt IOU sitting on the counter, the quieter fellow still wandered out and ruined the carpet before leaving.'
+    },
+    s4: {
+      fromTrue: 'There are few troubles in Los Angeles that cannot be improved by rental shoes, waxed maple, and two friends who never quite agree on anything.',
+      'fromDetour:s3': 'With baking-soda dust still clinging to his cuffs and the stain looking larger than ever, he gave up on housework and drove straight to the lanes.',
+      'fromSidequest:record': 'An hour of German synthesizer theory later, he stepped back into the bowling alley with empty hands and ringing ears.',
+      'fromSidequest:donny_s4': 'The ten-pin crash swallowed whatever Donny was about to say, and Walter was already tapping his pencil on the score sheet.'
+    },
+    s5: {
+      fromTrue: 'The next morning, he pointed his battered sedan up into the green hills to see what sort of man shared his name and owed him a floor covering.',
+      'fromDetour:s4': 'After forty minutes of maritime law and bowling etiquette, he drove up to the hills mostly just to get a little quiet.'
+    },
+    s6: {
+      fromTrue: 'With a borrowed hallway carpet tucked neatly under his arm, he followed the sunlit flagstone path out past the turquoise swimming pool.',
+      'fromDetour:s5': 'Escorted firmly out of the mahogany study—still clutching a spare hallway rug on principle—he stepped into the glare of the patio.'
+    },
+    s7: {
+      fromTrue: 'He laid the replacement rug down, admired how it tied the place together, and made it back to the lanes just in time for Thursday league play.',
+      'fromDetour:s6': 'Leaving the snoring philosopher to drift toward the deep end, he hauled his new carpet home and showed up at league night.',
+      'fromSidequest:burkhalter': 'Leaving Burkhalter beaming over his Saturday-only calendar, he pushed back through the double doors into the roar of the lanes.',
+      'fromSidequest:donny_s7': 'He promised Donny they would catch up in a minute, though the pale set of his friend\'s jaw lingered in the back of his mind.'
+    },
+    s8: {
+      fromTrue: 'The dust from league night had barely settled before a polite, urgent message summoned him right back up to the millionaire\'s desk.',
+      'fromDetour:s7': 'Even after kneeling by the foul line with a borrowed ruler, the week kept rolling downhill—straight to a ringing phone from the hills.',
+      'fromSidequest:dog': 'With one shoelace four inches shorter and a show-dog\'s honor thoroughly defended, he turned his attention back to the millionaire\'s offer.'
+    },
+    s9: {
+      fromTrue: 'He clipped the black pager to his belt, drove home feeling almost employed, and never noticed the front door latch was already loose.',
+      'fromDetour:s8': 'The pager felt heavier than it looked, and the evening was about to get a good deal heavier still.'
+    },
+    /* BIG TRANSITION 1: Scene 9 -> 10 */
+    s10: {
+      fromTrue: 'He woke up on bare floorboards with a knot on his jaw and no rug to cushion the fall. Two hours later the pager buzzed at the worst hour of the night—and before he could even find his keys, Walter had talked his way into the passenger seat with a laundry bag full of his own ideas.',
+      'fromDetour:s9': 'He iced his pulled hamstring on bare floorboards until the pager chirped at midnight. Naturally, Walter insisted on riding shotgun with a bulging striped duffel stuffed with his own laundry.'
+    },
+    /* BIG TRANSITION 2: Scene 10 -> 11 */
+    s11: {
+      fromTrue: 'Limping away from that botched bridge drop, they headed straight back to the bowling alley to steady their nerves—only to step back out into an empty rectangle of asphalt where his rusted sedan used to sit.',
+      'fromDetour:s10': 'After a midnight detour that solved nothing at all, they rolled back to the lanes for a quiet drink—and walked out an hour later to find the parking space completely bare.'
+    },
+    s12: {
+      fromTrue: 'The patrol officers pocketed their tiny spiral notebook with zero optimism, and by noon a crisp summons drew him to a sunlit art loft downtown.',
+      'fromDetour:s11': 'After staking out a retired librarian\'s beige sedan for two fruitless hours, he filed the report anyway and followed a summons to a cavernous loft.',
+      'fromSidequest:knox': 'Nine hours of unwitting screen time later, he shook out his stiff knees and wandered back toward Maude.'
+    },
+    s13: {
+      fromTrue: 'He left the turpentine-scented loft with his head spinning—just in time for a long black limousine to glide silently up to his curb.',
+      'fromDetour:s12': 'Before he could sort out half of what he had just heard, a long black car pulled up and swallowed him into cool leather.'
+    },
+    s14: {
+      fromTrue: 'Skeptical of green nail polish and rich men\'s tears, he went home, lit a single candle, and sank into a hot bath to forget the whole week.',
+      'fromSidequest:marmot': 'He tucked the laminated exotic-rodent permit onto the hall table and stepped back into the steamy bathroom.'
+    },
+    s15: {
+      fromTrue: 'Once the three Europeans tramped back out into the night, the phone rang with rare good news: the impound lot had found his sedan.',
+      'fromDetour:s14': 'Shivering in cold, soapy water after losing a semantic debate to a wet rodent, he towelled off just in time for the impound lot to call.',
+      'fromSidequest:marty': 'Slipping out of the community theater while Marty applauded his cardigan-clad cast, he walked back to his battered sedan.',
+      'fromSidequest:larry': 'Leaving Walter\'s red-inked B-minus tucked under the wrong neighbor\'s wiper blade, they stood back by the curb.',
+      'fromSidequest:donny_s15': 'The payphone clicked dead under the roar of a delivery truck, leaving Donny\'s warm voice hanging in his ear.'
+    },
+    /* BIG TRANSITION 3: Scene 15 -> 16 */
+    s16: {
+      fromTrue: 'Leaving the quiet suburban block behind, he came home to find two heavy-handed men in pastel shirts turning his bungalow upside down—and before he could pour a drink, they hauled him straight out to Malibu.',
+      'fromDetour:s15': 'He left Larry\'s quiet bungalow no wiser than he arrived, only to get collared on his own porch by two broad-shouldered escorts with an invitation to Malibu.'
+    },
+    s17: {
+      fromTrue: 'The creamy cocktail went down smooth, the Pacific surf began to hum in three-part harmony, and the floor tilted gently into velvet darkness.',
+      'fromDetour:s16': 'Even after refusing politely, an overly attentive waiter slid the exact same glass under his elbow—and the room began to spin anyway.'
+    },
+    s18: {
+      fromTrue: 'The neon lanes dissolved into bright Malibu daylight, a furious police chief, a flying coffee mug, and the vinyl back seat of a yellow cab.',
+      'fromDetour:s17': 'The gilded fine print snapped shut like a Venetian blind, dumping him straight into Malibu\'s police station and out into a yellow taxi.',
+      'fromSidequest:treehorn': 'Still faintly unsettled by how well that museum-lit beige sandal had fit, he climbed back into the idling cab.'
+    },
+    s19: {
+      fromTrue: 'The cabbie braked hard and left him on the shoulder. He walked the last mile home to find Maude sitting calmly by his hearth in his own bathrobe.',
+      'fromDetour:s18': 'Walking the last stretch home under the streetlamps, he pushed open his front door to find Maude already making herself comfortable.'
+    },
+    s20: {
+      fromTrue: 'With the charitable trust puzzle finally clicking into place, he stepped out onto the porch—and spotted a tiny blue compact car idling across the street.',
+      'fromDetour:s19': 'After Maude gently steered him off his offshore-syndicate theory over a mug of coffee, he stepped outside and noticed a tiny coupe parked at the curb.',
+      'fromSidequest:dafino': 'Stepping out of the laughably tiny coupe with red yarn still stuck to his sleeve, he was right back on his own sidewalk.'
+    },
+    s21: {
+      fromTrue: 'Armed with a fresh set of facts and Walter\'s booming certainty, they drove right back up to the Beverly Hills mansion to settle the ledger.',
+      'fromSidequest:books': 'Closing the wrong charity\'s ledger ninety pages too late, they stepped back out of the foyer and into the grand study.'
+    },
+    /* BIG TRANSITION 4: Scene 21 -> 22 */
+    s22: {
+      fromTrue: 'Leaving the cold mansion study behind, they drove straight back to the bowling alley to tell Donny the whole rotten truth—and stepped out into the floodlit car park just as the night caught up to them.',
+      'fromDetour:s21': 'They left the mansion with the truth finally out in the open and headed back to the lanes, walking out into the floodlit lot where three shadows were waiting.'
+    },
+    s23: {
+      fromTrue: 'The night ended quieter than any of them deserved. By sunrise, the two of them were standing on a windy sandstone bluff above the Pacific with a red coffee tin.',
+      'fromDetour:s22': 'When the scuffle in the car park finally cleared, the night turned heavy and still. Morning found them high on the coastal cliffs with a modest coffee tin.'
+    },
+    s24: {
+      fromTrue: 'They brushed the sea-wind dust off their jackets and headed back to the only church they ever really belonged to: the polished wood counter at the lanes.',
+      'fromDetour:s23': 'The Pacific wind stole every syllable of his speech anyway, and by evening they were right back at the alley bar where all good yarns settle.',
+      'fromSidequest:sarsaparilla': 'We wrapped up our debate on vintage root-extract logistics, and I slid his ten-cent voucher into my hatband with a tip of the brim.'
+    }
+  };
+
+  function getBridgeText(nodeId, arrival) {
+    const map = BRIDGES[nodeId];
+    if (!map) return '';
+    return map[arrival] || map.fromTrue || map.start || '';
+  }
+
+  /* =========================================================================
+     24 MAIN SCENES, MULTI-STEP DETOURS, & ALL 12 THREE-BEAT SIDE QUESTS
+     ========================================================================= */
+  const NODES = {
+    /* ----- SCENE 1 ----- */
+    s1: {
+      title: 'The Supermarket, Late', art: 's1',
+      text: () => [
+        'Los Angeles, late autumn, 1991. Under the cool buzz of the dairy case, a fellow in a bathrobe and rubber sandals inspects a pint of half-and-half with the unhurried focus of a watchmaker.',
+        'At the checkout stand, the night-shift clerk rings up sixty-nine cents and waits with quiet patience.'
+      ],
+      choices: [
+        { label: 'Pay for the half-and-half by cheque', row: 'true', arrival: 'fromTrue', next: 's2' },
+        { label: 'Go without', next: 's1_d1' }
+      ]
+    },
+    s1_d1: {
+      title: 'An Empty Fridge Ahead', art: 's1',
+      text: () => [
+        'You set the carton back on the chilled shelf and drift out into the warm parking lot. Halfway home, a neon corner bodega flickers like a lighthouse, stocking nothing remotely dairy except a dusty 1988 canister of powdered creamer.'
+      ],
+      choices: [
+        { label: 'Pocket the powdered creamer and head home', setMem: { bodega_creamer: true }, row: 'detour', arrival: 'fromDetour:s1', next: 's2' },
+        { label: 'Walk home empty-handed', row: 'detour', arrival: 'fromDetour:s1', next: 's2' }
+      ]
+    },
+
+    /* ----- SCENE 2 ----- */
+    s2: {
+      title: 'Two Men in Your Bathroom', art: 's2',
+      text: (m) => {
+        const lines = [
+          'Two strangers are waiting in the dim hallway, and the stockier one has a firm grip on your collar before your keys even hit the table.',
+          'They seem deeply convinced your wife owes a small fortune to a very impatient man in Malibu. You do not have a wife.'
+        ];
+        if (m.bodega_creamer) lines.push('Your canister of powdered creamer rolls gently across the linoleum and taps a polished leather shoe.');
+        return lines;
+      },
+      choices: [
+        { label: 'Point out they have the wrong Lebowski', row: 'true', arrival: 'fromTrue', next: 's3' },
+        { label: 'Promise to pay them next Tuesday', next: 's2_d1' },
+        { label: "Say you're the wealthy Lebowski", ending: 3 }
+      ]
+    },
+    s2_d1: {
+      title: 'A Grocery-Receipt IOU', art: 's2',
+      text: () => [
+        'You scribble a solemn IOU on the back of an old grocery receipt just to get your head out of the porcelain. They glance around at your milk-crate bookshelves and secondhand sofa, and even they can tell that promise is thin.'
+      ],
+      choices: [
+        { label: 'Step out into the living room', row: 'detour', arrival: 'fromDetour:s2', next: 's3' }
+      ]
+    },
+
+    /* ----- SCENE 3 ----- */
+    s3: {
+      title: 'The Rug Is Ruined', art: 's3',
+      text: () => [
+        'The visitors are gone, the front door swings softly on its hinge, and the patterned wool runner in the center of your room has been thoroughly disgraced.',
+        'It was never a museum piece, mind you, but it held the whole crooked apartment together like a good handshake.'
+      ],
+      choices: [
+        { label: 'Go bowling to clear your head', row: 'true', arrival: 'fromTrue', next: 's4' },
+        { label: 'Try to scrub it clean yourself', next: 's3_d1' },
+        { label: 'Let it go and roll it out to the bins', ending: 2 }
+      ]
+    },
+    s3_d1: {
+      title: 'Baking Soda and Optimism', art: 's3',
+      text: () => [
+        'You spend an honest hour on your knees with club soda and half a box of baking soda. The stain only blooms outward into the shape of a larger, sadder continent.',
+        'Down the boulevard, a twenty-four-hour hardware shop rents industrial wet-vacs.'
+      ],
+      choices: [
+        { label: 'Give up, grab your bowling bag, and head to the lanes', setMem: { scrubbed_rug: true }, row: 'detour', arrival: 'fromDetour:s3', next: 's4' },
+        { label: 'Rent an industrial steam-cleaner and see this through', setMem: { scrubbed_rug: true }, ending: 13 }
+      ]
+    },
+
+    /* ----- SCENE 4 ----- */
+    s4: {
+      title: 'The Lanes, Walter and Donny', art: 's4', cue: 'pins',
+      text: (m) => {
+        const lines = [
+          'The bowling alley smells of waxed maple, rental-shoe spray, and warm pretzels. Walter is already working himself into a lather over the principle of the thing, while Donny lingers near the ball return, opening his mouth as if he has a piece of news he has been waiting all week to share.'
+        ];
+        if (m.scrubbed_rug) lines.push('A faint dusting of baking soda still clings to the cuffs of your trousers.');
+        return lines;
+      },
+      choices: (m) => {
+        const list = [
+          { label: 'See the other Lebowski about it', row: 'true', arrival: 'fromTrue', next: 's5' },
+          { label: 'Argue with Walter', next: 's4_d1' },
+          { label: 'Duck into the record shop next door', next: 'sq_record_1' }
+        ];
+        if (!m.donny_s4_done) {
+          list.push({ label: 'Pause Walter and ask Donny what he was about to say', next: 'sq_donny_s4' });
+        }
+        return list;
+      }
+    },
+    s4_d1: {
+      title: 'Maritime Law in the Third Frame', art: 's4',
+      text: () => [
+        'You trade raised voices with Walter for forty minutes over whether a rich namesake owes you a damn thing. Somehow he drags maritime salvage law into the third frame before you both run out of breath.'
+      ],
+      choices: [
+        { label: 'Drive up to the hills tomorrow', row: 'detour', arrival: 'fromDetour:s4', next: 's5' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 1: THE RECORD SHOP ----- */
+    sq_record_1: {
+      title: 'The Record Shop', art: 'sq_record',
+      text: () => [
+        'Next door to the lanes sits a dusty vinyl shop with a brass bell over the door. In the import bin, your fingers brush the exact same obscure German electronic pressing as a gaunt fellow in a black turtleneck.',
+        'He does not let go. Neither do you. He informs you, with great solemnity, that melody is a bourgeois illusion.'
+      ],
+      choices: [
+        { label: 'Defend the honest three-chord song', next: 'sq_record_2' },
+        { label: 'Ask him why he is even in a record store', next: 'sq_record_2' }
+      ]
+    },
+    sq_record_2: {
+      title: 'Analog Warmth', art: 'sq_record',
+      text: () => [
+        'Half an hour vanishes between the krautrock dividers. You debate tape hiss, metronomic drums, and whether silence counts as a track. For a moment it feels like you might actually win him over.'
+      ],
+      choices: [
+        { label: 'Make one last point about rhythm', next: 'sq_record_3' }
+      ]
+    },
+    sq_record_3: {
+      title: 'Agreed on Nothing', art: 'sq_record',
+      text: () => [
+        'At the top of the hour, he sets the record back in the bin, states that nothing matters anyway, and drifts out into the parking lot. You leave empty-handed too. An hour gone, zero progress.'
+      ],
+      choices: [
+        { label: 'Walk back to the bowling alley', setMem: { met_record_nihilist: true }, questDone: 'record', arrival: 'fromSidequest:record', next: 's4' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 12 (BEAT 1): DONNY AT SCENE 4 ----- */
+    sq_donny_s4: {
+      title: 'By the Ball Return', art: 'sq_donny',
+      text: () => [
+        'You hold up a hand to pause Walter mid-sentence and ask Donny what he was trying to say. Donny blinks, pleasantly surprised to have the floor, and pats a stiff folded napkin in his shirt pocket.',
+        '"Oh, hey—thanks," he says warmly. "I just wanted to tell you guys that this week is—" Just then a loud crash of ten pins on lane six swallows the rest of the sentence.'
+      ],
+      choices: [
+        { label: 'Head back to the bench', incDonny: true, setMem: { donny_s4_done: true }, questDone: 'donny', arrival: 'fromSidequest:donny_s4', next: 's4' }
+      ]
+    },
+
+    /* ----- SCENE 5 ----- */
+    s5: {
+      title: 'The Mansion', art: 's5',
+      text: () => [
+        'Sunlight pours through high arched glass onto polished marble. The other Lebowski sits behind a mahogany desk the size of a rowboat, lecturing you about grit, self-reliance, and the virtues of a steady paycheck.',
+        'Outside in the hallway, his polite young assistant waits beside a stack of immaculate Persian carpets.'
+      ],
+      choices: [
+        { label: 'Leave with a rug', row: 'true', arrival: 'fromTrue', next: 's6' },
+        { label: 'Keep arguing with the big man', next: 's5_d1' },
+        { label: 'Take the career advice', ending: 4 }
+      ]
+    },
+    s5_d1: {
+      title: 'A Circular Lecture', art: 's5',
+      text: () => [
+        'You stay fifteen minutes longer than any sensible man should, trading speeches with a millionaire who has not listened to anyone since 1974. When the butler escorts you out, you still roll a spare hallway rug under your arm just to feel like you won.'
+      ],
+      choices: [
+        { label: 'Walk out past the pool', row: 'detour', arrival: 'fromDetour:s5', next: 's6' }
+      ]
+    },
+
+    /* ----- SCENE 6 ----- */
+    s6: {
+      title: 'The Pool, Bunny', art: 's6',
+      text: () => [
+        'On the way to the iron gate, you pass a turquoise swimming pool glittering under the noon sun. A cheerful young woman paints her toenails on a lounge chair while a pale man in dark glasses floats motionless on an inflatable raft.',
+        'She calls out a breezy hello and mentions that her husband can be a bit stiff.'
+      ],
+      choices: [
+        { label: 'Go home', row: 'true', arrival: 'fromTrue', next: 's7' },
+        { label: 'Talk to the man asleep on the pool float', next: 's6_d1' }
+      ]
+    },
+    s6_d1: {
+      title: 'Poolside Philosophy', art: 's6',
+      text: () => [
+        'You crouch by the tiled edge and ask the fellow on the raft how the water is. He lifts one sunglass lens, mutters that buoyancy is mostly a state of mind, and drifts slowly toward the deep end.'
+      ],
+      choices: [
+        { label: 'Hoist your rug and head home', row: 'detour', arrival: 'fromDetour:s6', next: 's7' }
+      ]
+    },
+
+    /* ----- SCENE 7 ----- */
+    s7: {
+      title: "League Night: Smokey's Foot, Walter's Gun", art: 's7', cue: 'pins',
+      text: () => [
+        'Thursday league play turns loud in a hurry. Smokey swears his toe stayed behind the foul line; Walter swears otherwise, and reaches into his bowling bag for an object that has no business being in a bowling alley.',
+        'Over by the ball return, Donny leans lightly against the rail, looking a shade paler than usual under the neon, trying to catch your eye.'
+      ],
+      choices: (m) => {
+        const list = [
+          { label: 'Get Walter out of there', row: 'true', arrival: 'fromTrue', next: 's8' },
+          { label: 'Side with Smokey', next: 's7_d1' },
+          { label: 'Visit Burkhalter at the league office', next: 'sq_burkhalter_1' }
+        ];
+        if (!m.donny_s7_done) {
+          list.push({ label: 'Ask Donny if he is feeling alright', next: 'sq_donny_s7' });
+        }
+        return list;
+      }
+    },
+    s7_d1: {
+      title: 'A Matter of Inches', art: 's7',
+      text: () => [
+        'You borrow a wooden ruler from the front desk and kneel by the foul line like a surveyor. Walter looks at you as if you have just repealed the alphabet, then delivers a twenty-minute sermon on order and chaos in the parking lot.'
+      ],
+      choices: [
+        { label: 'Head home to the blinking phone', row: 'detour', arrival: 'fromDetour:s7', next: 's8' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 2: BURKHALTER ----- */
+    sq_burkhalter_1: {
+      title: 'Burkhalter', art: 'sq_burkhalter',
+      text: () => [
+        'Behind a frosted glass door, Burkhalter sits surrounded by manila folders and wall calendars. He informs you smoothly that he only handles scheduling, not firearms.',
+        'To contest the incident report, you must file Form 14-B with a signed witness present at the hearing.'
+      ],
+      choices: [
+        { label: 'Ask when the hearing is scheduled', next: 'sq_burkhalter_2' }
+      ]
+    },
+    sq_burkhalter_2: {
+      title: 'The Witness Problem', art: 'sq_burkhalter',
+      text: () => [
+        'The witness has to be Walter. Walter refuses to drive, sign forms, or attend hearings on a Saturday. Burkhalter taps his desk blotter with a fountain pen: the hearing is on Saturday.'
+      ],
+      choices: [
+        { label: 'Ask for the next available opening', next: 'sq_burkhalter_3' }
+      ]
+    },
+    sq_burkhalter_3: {
+      title: 'Next Saturday', art: 'sq_burkhalter',
+      text: () => [
+        'Burkhalter flips a calendar page with genuine civic pride. "Next Saturday," he beams, handing you a yellow carbon copy. Nothing has been resolved.'
+      ],
+      choices: [
+        { label: 'Step back out to the lanes', setMem: { burkhalter_saturday: true }, questDone: 'burkhalter', arrival: 'fromSidequest:burkhalter', next: 's7' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 12 (BEAT 2): DONNY AT SCENE 7 ----- */
+    sq_donny_s7: {
+      title: 'A Pale Look Under the Neon', art: 'sq_donny',
+      text: () => [
+        'You walk over to Donny and ask if he is alright. Up close, his forehead is damp and he rubs his left shoulder quietly. "Just a little winded, pal," he says with a shy smile.',
+        '"Hey, I actually wanted to tell you—" Before he can finish, Smokey\'s bowling ball thunders down the gutter and Walter yells for you from the exit.'
+      ],
+      choices: [
+        { label: 'Promise to catch up later', incDonny: true, setMem: { donny_s7_done: true, donny_noticed_unwell: true }, questDone: 'donny', arrival: 'fromSidequest:donny_s7', next: 's7' }
+      ]
+    },
+
+    /* ----- SCENE 8 ----- */
+    s8: {
+      title: "Bunny Is Missing; You're the Courier", art: 's8',
+      text: () => [
+        'A hurried message summons you back to the mansion. The young wife is gone, a ransom note sits on the mahogany desk, and the millionaire wants a neutral pair of hands to deliver a locked briefcase.',
+        'His assistant slides a black plastic pager across the wood. Twenty thousand dollars for one evening of driving.'
+      ],
+      choices: [
+        { label: 'Take the job and the pager', row: 'true', arrival: 'fromTrue', next: 's9' },
+        { label: 'Say no and stay home', ending: 5 },
+        { label: 'Stop by Walter\'s to check on the nervous dog he is minding', next: 'sq_dog_1' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 3: THE PET WALTER IS MINDING ----- */
+    sq_dog_1: {
+      title: 'The Pet Walter Is Minding', art: 'sq_dog',
+      text: () => [
+        'Before you commit to anything, Walter insists you stop by to inspect the minuscule, trembling show-dog he is minding for his ex-wife. He slaps a heavy three-ring binder onto the coffee table.',
+        '"Pedigree papers, dietary charts, and emergency vet bylaws," Walter announces proudly.'
+      ],
+      choices: [
+        { label: 'Flip through the pedigree binder', next: 'sq_dog_2' }
+      ]
+    },
+    sq_dog_2: {
+      title: 'Third Place in Pasadena', art: 'sq_dog',
+      text: () => [
+        'You spend thirty minutes verifying that the dog\'s maternal grandfather won third place in a 1984 Pasadena kennel show. Down by your ankles, the tiny champion is quietly chewing through your left shoelace.'
+      ],
+      choices: [
+        { label: 'Rescue your shoelace and close the binder', next: 'sq_dog_3' }
+      ]
+    },
+    sq_dog_3: {
+      title: 'One Short Lace', art: 'sq_dog',
+      text: () => [
+        'You knot your shortened shoelace tightly. Walter snaps the binder shut, satisfied that the dog\'s honor has been upheld. Nothing else has been accomplished.'
+      ],
+      choices: [
+        { label: 'Return to the millionaire\'s offer', setMem: { pomeranian_papers: true }, questDone: 'dog', arrival: 'fromSidequest:dog', next: 's8' }
+      ]
+    },
+
+    /* ----- SCENE 9 ----- */
+    s9: {
+      title: "Maude's Men Take the New Rug", art: 's9',
+      text: () => [
+        'Back at your apartment, two brisk fellows step out of the shadows before you can even pour a drink. They have come to reclaim the hallway carpet you borrowed from the mansion.',
+        'A heavy fist arcs out of the dimness, and the ceiling begins to look awfully far away.'
+      ],
+      choices: [
+        { label: 'Go under, and dream', row: 'true', arrival: 'fromTrue', next: 's10' },
+        { label: 'Dodge out of the way', next: 's9_d1' }
+      ]
+    },
+    s9_d1: {
+      title: 'Quick Feet, Pulled Muscle', art: 's9',
+      text: () => [
+        'You duck neatly under the swing, pull a muscle in your calf tripping backward over your ottoman, and watch from the cushions as they roll up the rug and carry it smoothly out the door anyway.'
+      ],
+      choices: [
+        { label: 'Wait for the pager to buzz', row: 'detour', arrival: 'fromDetour:s9', next: 's10' }
+      ]
+    },
+
+    /* ----- SCENE 10 ----- */
+    s10: {
+      title: "The Handover, With Walter's Own Bag", art: 's10',
+      text: (m) => {
+        const lines = [
+          'Cruising toward a lonely stretch of overpass, the locked briefcase sits on the back seat while Walter cradles a bulging striped duffel stuffed with his own laundry.',
+          'Walter insists the kidnappers are amateurs and his decoy plan is airtight.'
+        ];
+        if (m.pomeranian_papers) lines.push('Your shortened left shoelace tugs slightly against the gas pedal.');
+        return lines;
+      },
+      choices: [
+        { label: 'Let Walter drive the plan', row: 'true', arrival: 'fromTrue', next: 's11' },
+        { label: 'Leave Walter at home', next: 's10_d1' },
+        { label: 'Give them the real case', next: 's10_d2' }
+      ]
+    },
+    s10_d1: {
+      title: 'A Tail in the Rearview', art: 's10',
+      text: () => [
+        'You leave Walter stewing on his porch and drive out alone—only to spot his unmistakable van tailing you three car-lengths back with its brights on. By the time he honks you off the bridge, nobody is there.'
+      ],
+      choices: [
+        { label: 'Head back to the lanes', row: 'detour', arrival: 'fromDetour:s10', next: 's11' }
+      ]
+    },
+    s10_d2: {
+      title: 'Intercepted Mid-Toss', art: 's10',
+      text: () => [
+        'You reach for the real briefcase to end this cleanly, and Walter lunges across the seats to intercept it mid-toss. The exchange turns into a shouting match on the shoulder, and the briefcase stays in your trunk.'
+      ],
+      choices: [
+        { label: 'Drive back to the bowling alley', row: 'detour', arrival: 'fromDetour:s10', next: 's11' }
+      ]
+    },
+
+    /* ----- SCENE 11 ----- */
+    s11: {
+      title: 'The Car Is Stolen, Case and All', art: 's11',
+      text: () => [
+        'The briefcase was in the trunk. So were your favorite cassette tapes. A pair of deeply unbothered patrol officers stand by the curb with a small spiral notebook, looking as if they have seen a thousand missing sedans.'
+      ],
+      choices: [
+        { label: 'Report it to the police', row: 'true', arrival: 'fromTrue', next: 's12' },
+        { label: 'Look for it yourselves', next: 's11_d1' }
+      ]
+    },
+    s11_d1: {
+      title: 'Three Identical Beige Sedans', art: 's11',
+      text: () => [
+        'You and Walter cruise the neighborhood past midnight, staking out three identical beige sedans in a row—the last of which belongs to a retired librarian loading groceries. By morning, you file the report anyway.'
+      ],
+      choices: [
+        { label: 'Answer the summons to a loft studio', row: 'detour', arrival: 'fromDetour:s11', next: 's12' }
+      ]
+    },
+
+    /* ----- SCENE 12 ----- */
+    s12: {
+      title: "Maude's Studio", art: 's12',
+      text: () => [
+        'A bright, cavernous art loft smells of turpentine and espresso. The millionaire\'s daughter descends from a ceiling harness, drapes herself in a silk robe, and offers you a crisp summary of family secrets.',
+        'In the corner, a grinning friend named Knox leans against a pillar, practically vibrating with an artistic idea he wants to share.'
+      ],
+      choices: [
+        { label: 'Hear about the film and the foundation', row: 'true', arrival: 'fromTrue', next: 's13' },
+        { label: "Hear out Knox's art idea", next: 'sq_knox_1' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 4: KNOX'S ART IDEA ----- */
+    sq_knox_1: {
+      title: "Knox's Art Idea", art: 'sq_knox',
+      text: () => [
+        'You pull up a stool to hear Knox out. He starts to explain his revolutionary concept, gets two words in, and dissolves into a fit of delighted giggles. He wipes his eyes, tries again, and giggles harder.'
+      ],
+      choices: [
+        { label: 'Sip your lukewarm water and wait politely', next: 'sq_knox_2' }
+      ]
+    },
+    sq_knox_2: {
+      title: 'The Blinking Red Light', art: 'sq_knox',
+      text: () => [
+        'Afternoon light slides across the floorboards. You check your watch, stretch your neck, and notice a tripod camera tucked behind a potted ficus. Its tiny red recording light has been blinking steadily since you walked in.'
+      ],
+      choices: [
+        { label: 'Ask Knox what the camera is for', next: 'sq_knox_3' }
+      ]
+    },
+    sq_knox_3: {
+      title: 'Nine Hours of Patience', art: 'sq_knox',
+      text: () => [
+        'Knox finally catches his breath and beams. The piece runs nine hours uncut, and it is simply footage of you waiting politely to hear the concept. You stand up, shake out your knees, and walk back to Maude.'
+      ],
+      choices: [
+        { label: 'Return to Maude', setMem: { knox_filmed: true }, questDone: 'knox', arrival: 'fromSidequest:knox', next: 's12' }
+      ]
+    },
+
+    /* ----- SCENE 13 ----- */
+    s13: {
+      title: 'The Limousine, and a Toe', art: 's13',
+      text: () => [
+        'Inside the cool leather cabin, the old millionaire trembles with fury and slides a small velvet envelope across the seat.',
+        'He claims the kidnappers have sent a grim piece of proof, painted with bright green polish.'
+      ],
+      choices: [
+        { label: 'Doubt it', row: 'true', arrival: 'fromTrue', next: 's14' },
+        { label: 'Believe it and tell everyone', ending: 6 }
+      ]
+    },
+
+    /* ----- SCENE 14 ----- */
+    s14: {
+      title: 'The Bath, Three Nihilists, One Marmot', art: 's14',
+      text: (m) => {
+        const lines = [
+          'All a man wants after a week like this is a hot soak, a lit candle, and a cassette of whale songs. Naturally, the bathroom door bangs open and three stern Europeans in black coats crowd around the tub.',
+          'One of them holds a small, very nervous aquatic rodent by the scruff.'
+        ];
+        if (m.met_record_nihilist) lines.push('The tallest one squints through the steam, recognizes you from the vinyl shop, and gives a solemn little nod. It does not help your situation in the slightest.');
+        return lines;
+      },
+      choices: [
+        { label: 'Stay very still', row: 'true', arrival: 'fromTrue', next: 's15' },
+        { label: 'Reason with them', next: 's14_d1' },
+        { label: 'Answer a polite knock at the front door right after they leave', next: 'sq_marmot_1' }
+      ]
+    },
+    s14_d1: {
+      title: 'Philosophy in Bubble Bath', art: 's14',
+      text: () => [
+        'You point out that threatening a man in a clawfoot tub with a damp woodland creature implies caring quite a bit about nothing. They do not care for semantics, and the marmot splashes soapsuds straight into your eyes.'
+      ],
+      choices: [
+        { label: 'Dry off and answer the phone', row: 'detour', arrival: 'fromDetour:s14', next: 's15' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 5: THE MARMOT'S OWNER ----- */
+    sq_marmot_1: {
+      title: "The Marmot's Owner", art: 'sq_marmot',
+      text: () => [
+        'Still dripping in your bathrobe, you open the front door to a mild-mannered gentleman holding a velvet travel carrier and a laminated exotic-rodent receipt.',
+        '"Excuse me," he says softly, "my alpine marmot wandered in with three noisy roommates. Have you seen him?"'
+      ],
+      choices: [
+        { label: 'Help him check behind the radiator', next: 'sq_marmot_2' }
+      ]
+    },
+    sq_marmot_2: {
+      title: 'The Mail Slot', art: 'sq_marmot',
+      text: () => [
+        'Together you peer behind the radiator, under the sofa, and inside the laundry hamper. All you find is a damp trail of tiny paw prints leading straight out through the brass mail slot.'
+      ],
+      choices: [
+        { label: 'See him to the porch', next: 'sq_marmot_3' }
+      ]
+    },
+    sq_marmot_3: {
+      title: 'In Case It Checks In', art: 'sq_marmot',
+      text: () => [
+        'The gentleman sighs, hands you his laminated permit card "just in case it checks in," and ambles down the sidewalk rattling a bag of sunflower seeds.'
+      ],
+      choices: [
+        { label: 'Head back inside', setMem: { marmot_permit: true }, questDone: 'marmot', arrival: 'fromSidequest:marmot', next: 's14' }
+      ]
+    },
+
+    /* ----- SCENE 15 ----- */
+    s15: {
+      title: 'The Car Is Back, With Homework in It', art: 's15',
+      text: (m) => {
+        const lines = [
+          'The impound lot hands back your sedan smelling faintly of wet upholstery and missing its tape deck. Wedged deep between the seat cushions, you pull out a crumpled eighth-grade history paper with a boy\'s name scrawled across the top.'
+        ];
+        if (m.burkhalter_saturday) lines.push('Tucked under the wiper sits a yellow league notice from Burkhalter reminding you that your Saturday hearing has been moved to Saturday.');
+        if (m.marmot_permit) lines.push('Across the street, a mild-mannered man walks past squinting into bushes with an empty velvet carrier.');
+        return lines;
+      },
+      choices: (m) => {
+        const list = [
+          { label: 'Visit Larry with Walter', row: 'true', arrival: 'fromTrue', next: 's16' },
+          { label: 'Go alone and just ask', next: 's15_d1' },
+          { label: "Stop by Marty's quintet rehearsal", next: 'sq_marty_1' },
+          { label: "Let Walter mark Larry's essay first", next: 'sq_larry_1' }
+        ];
+        if (!m.donny_s15_done && m.donny_listened_count >= 1) {
+          list[3] = { label: 'Take a quick call from Donny at the payphone', next: 'sq_donny_s15' };
+        }
+        return list;
+      }
+    },
+    s15_d1: {
+      title: 'A Polite Knock', art: 's15',
+      text: () => [
+        'You drive over to the quiet bungalow by yourself and ask the boy gently if he happened to find a leather briefcase in your car. He stares straight through you like a statue in a museum.'
+      ],
+      choices: [
+        { label: 'Head back home', row: 'detour', arrival: 'fromDetour:s15', next: 's16' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 6: MARTY'S QUINTET ----- */
+    sq_marty_1: {
+      title: "Marty's Quintet", art: 'sq_marty',
+      text: () => [
+        'Your landlord Marty waves you into a dim community theater where five earnest dancers are rehearsing his interpretive cycle. He begs you for completely honest choreography notes.',
+        'You offer a few casual remarks—"maybe less stomping," "needs a chair"—and Marty scribbles furiously.'
+      ],
+      choices: [
+        { label: 'Watch the revised run-through', next: 'sq_marty_2' }
+      ]
+    },
+    sq_marty_2: {
+      title: 'The Second Draft', art: 'sq_marty',
+      text: () => [
+        'Every single remark you made has gone straight into the piece. Now a dancer in a bathrobe stands center stage looking mildly inconvenienced while four others circle him asking about rent.',
+        'The piece is unmistakably about you. Marty turns from the wings, pencil poised, eager for notes on this version too.'
+      ],
+      choices: [
+        { label: 'Step onstage to show him what you mean', setMem: { marty_notes: true }, questDone: 'marty', ending: 8 },
+        { label: 'Give one polite nod and slip out the side exit', next: 'sq_marty_3' }
+      ]
+    },
+    sq_marty_3: {
+      title: 'Back on the Sidewalk', art: 'sq_marty',
+      text: () => [
+        'You slip out into the twilight while Marty applauds his cast. Somehow you have become a muse, and it has not helped you find your briefcase at all.'
+      ],
+      choices: [
+        { label: 'Head back to the sedan', setMem: { marty_notes: true }, questDone: 'marty', arrival: 'fromSidequest:marty', next: 's15' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 7: LARRY'S ESSAY, MARKED BY WALTER ----- */
+    sq_larry_1: {
+      title: "Larry's Essay, Marked by Walter", art: 'sq_larry',
+      text: () => [
+        'Before knocking on any doors, Walter insists on grading the teenager\'s history essay on the hood of your car using a thick red felt marker. "Sloppy punctuation is where civilization frays," he declares.'
+      ],
+      choices: [
+        { label: 'Watch him work', next: 'sq_larry_2' }
+      ]
+    },
+    sq_larry_2: {
+      title: 'Red-Ink Margin Notes', art: 'sq_larry',
+      text: () => [
+        'His red margin notes grow longer than the essay itself, escalating from comma splices to 1970s foreign policy to league bowling bylaws. By paragraph three, he has drawn a neat diagram of a seven-ten split.'
+      ],
+      choices: [
+        { label: 'Ask what grade he gave it', next: 'sq_larry_3' }
+      ]
+    },
+    sq_larry_3: {
+      title: 'A Firm B-Minus', art: 'sq_larry',
+      text: () => [
+        'Walter circles a bold "B-" at the top, smudges red ink onto your cuff, and slips the essay neatly under the windshield wiper of the wrong car down the block.'
+      ],
+      choices: [
+        { label: 'Get back to the car', setMem: { larry_essay_graded: true }, questDone: 'larry', arrival: 'fromSidequest:larry', next: 's15' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 12 (BEAT 3): DONNY AT SCENE 15 ----- */
+    sq_donny_s15: {
+      title: 'A Quick Payphone Call', art: 'sq_donny',
+      text: () => [
+        'Donny rings the payphone by the impound lot just to make sure you got your car back. "Hey, listen," he says brightly, "I left a little folded napkin in my shoe locker at the alley—I kept trying to tell you—"',
+        'A delivery truck roars past the booth and the operator asks for another dime.'
+      ],
+      choices: [
+        { label: 'Hang up and head back to the car', incDonny: true, setMem: { donny_s15_done: true }, questDone: 'donny', arrival: 'fromSidequest:donny_s15', next: 's15' }
+      ]
+    },
+
+    /* ----- SCENE 16 ----- */
+    s16: {
+      title: "Jackie Treehorn's Party", art: 's16',
+      text: (m) => {
+        const lines = [
+          'At a glass-and-teak beach house in Malibu, the host wears a crisp linen shirt, smiles like a shark who reads architecture magazines, and mixes you a tall creamy cocktail.',
+          'The Pacific murmurs just beyond the terrace.'
+        ];
+        if (m.knox_filmed) lines.push('Near the terrace rail, Knox\'s assistant lowers a handheld camera and gives you an encouraging thumbs-up.');
+        return lines;
+      },
+      choices: [
+        { label: 'Accept the drink', row: 'true', arrival: 'fromTrue', next: 's17' },
+        { label: 'Refuse it politely', next: 's16_d1' }
+      ]
+    },
+    s16_d1: {
+      title: 'An Overly Attentive Waiter', art: 's16',
+      text: () => [
+        'You decline politely, saying you are cutting back. Five minutes later, an overly attentive waiter slides an identical glass under your elbow while you admire the surf. You take a distracted sip—the drink wins anyway.'
+      ],
+      choices: [
+        { label: 'Drift into the spin', row: 'detour', arrival: 'fromDetour:s16', next: 's17' }
+      ]
+    },
+
+    /* ----- SCENE 17 ----- */
+    s17: {
+      title: 'The Long Dream', art: 's17',
+      text: () => [
+        'The beach house dissolves into velvet darkness, brass horns, and a grand staircase of neon bowling pins. You are wearing rental shoes that gleam like polished brass, and the lanes stretch all the way to the stars.',
+        'Above the archway hangs a glowing marquee sign covered in bafflingly tiny gold print.'
+      ],
+      choices: [
+        { label: 'Bowl', row: 'true', arrival: 'fromTrue', next: 's18' },
+        { label: 'Read the glowing marquee sign on the way in', next: 's17_d1' }
+      ]
+    },
+    s17_d1: {
+      title: 'Fine Print in the Clouds', art: 's17',
+      text: () => [
+        'You squint up at the gilded marquee. The letters rearrange themselves into a municipal parking ordinance and an apology from a dry cleaner in Pasadena. Before you reach paragraph four, the whole dream snaps shut.'
+      ],
+      choices: [
+        { label: 'Wake up in Malibu', row: 'detour', arrival: 'fromDetour:s17', next: 's18' }
+      ]
+    },
+
+    /* ----- SCENE 18 ----- */
+    s18: {
+      title: "Malibu's Police Chief, Then the Taxi", art: 's18',
+      text: (m) => {
+        const lines = [
+          'From the taxi\'s dashboard speakers pours a slick, sunlit seventies soft-rock anthem that grates on every nerve you have left.'
+        ];
+        if (m.marty_notes) lines.push('Out the window, Marty waves enthusiastically from a bus stop plastered with posters of a dancer in your cardigan.');
+        return lines;
+      },
+      choices: [
+        { label: 'Complain about the music', row: 'true', arrival: 'fromTrue', next: 's19' },
+        { label: 'Say nothing, and hear all of it', ending: 9 },
+        { label: "Ask the cabbie to turn back to Treehorn's", next: 'sq_treehorn_1' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 8: BACK TO TREEHORN'S ----- */
+    sq_treehorn_1: {
+      title: "Back to Treehorn's", art: 'sq_treehorn',
+      text: () => [
+        'A sudden conviction hits you: you left something important behind at the Malibu estate, though for the life of you, you cannot name what it is. At the iron gate, the polite guard refuses to budge until you describe it.'
+      ],
+      choices: [
+        { label: 'Gesture vaguely about the size of a loaf of bread', next: 'sq_treehorn_2' }
+      ]
+    },
+    sq_treehorn_2: {
+      title: 'The Lost Property Room', art: 'sq_treehorn',
+      text: () => [
+        'Impressed by your confidence, he escorts you to a quiet, velvet-lit lost property room. Under a warm spotlight sits a single, impeccably stitched beige leather sandal. It is definitely not yours.'
+      ],
+      choices: [
+        { label: 'Try it on out of sheer curiosity', next: 'sq_treehorn_3' }
+      ]
+    },
+    sq_treehorn_3: {
+      title: 'An Unsettlingly Good Fit', art: 'sq_treehorn',
+      text: () => [
+        'It fits better than any shoe you have ever owned. Feeling deeply unsettled by this, you set it neatly back on the pedestal, thank the guard, and walk out.'
+      ],
+      choices: [
+        { label: 'Get back into the cab', setMem: { sandal_fit: true }, questDone: 'treehorn', arrival: 'fromSidequest:treehorn', next: 's18' }
+      ]
+    },
+
+    /* ----- SCENE 19 ----- */
+    s19: {
+      title: 'Maude, in Your Robe', art: 's19',
+      text: (m) => {
+        const lines = [
+          'Over quiet conversation by your hearth, Maude drops a casual remark about her father\'s finances: the old man does not actually own a dime of the family fortune—it all belongs to the charitable trust.'
+        ];
+        if (m.knox_filmed) lines.push('Resting on your side table is a framed still of you looking thoroughly baffled in Knox\'s loft. Neither of you mentions it.');
+        return lines;
+      },
+      choices: [
+        { label: 'Work out there never was any money', row: 'true', arrival: 'fromTrue', next: 's20' },
+        { label: 'Miss it entirely', next: 's19_d1' }
+      ]
+    },
+    s19_d1: {
+      title: 'Offshore Syndicates', art: 's19',
+      text: () => [
+        'You spend ten minutes sketching an elaborate conspiracy involving coastal bowling leagues. Maude listens with fond patience, pours you a mug of tea, and gently walks you back to the obvious truth anyway.'
+      ],
+      choices: [
+        { label: 'Step out to the porch', row: 'detour', arrival: 'fromDetour:s19', next: 's20' }
+      ]
+    },
+
+    /* ----- SCENE 20 ----- */
+    s20: {
+      title: 'The Man in the Little Car', art: 's20',
+      text: (m) => {
+        const lines = [
+          'When you walk over to the idling blue compact, the fellow behind the wheel flashes a battered private investigator\'s badge and greets you like a colleague in the same noble trade.'
+        ];
+        if (m.sandal_fit) lines.push('He glances down at your feet, nods approvingly, and mutters that arch support is half the gumshoe game.');
+        if (m.dafino_count === 1) lines.push('Da Fino taps the steering wheel. "You know," he says, "I think we were close on that last pass. One more lap?"');
+        if (m.dafino_count === 2) lines.push('Da Fino already has a fresh spool of red yarn on the dashboard. "Third time\'s the charm, partner," he beams.');
+        return lines;
+      },
+      choices: [
+        { label: 'Ask who he works for', row: 'true', arrival: 'fromTrue', next: 's21' },
+        { label: "Climb in and help with Da Fino's big case", next: 'sq_dafino_1' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 9: DA FINO'S BIG CASE (REPEATABLE -> ENDING 7) ----- */
+    sq_dafino_1: {
+      title: "Da Fino's Big Case", art: 'sq_dafino',
+      text: (m) => [
+        m.dafino_count >= 2
+          ? 'You fold your knees into the laughably tiny coupe for the third time. Your hip fits the broken seat spring like an old glove as you and Da Fino retrace Fawn Knutson\'s trail.'
+          : 'Two amateurs squeezed shoulder-to-shoulder in a very small car, hunting the trail of Fawn Knutson. Over a dusty afternoon you gather three vital clues: a grainy school photo, a 1989 bus timetable, and a jar of pickled okra.'
+      ],
+      choices: [
+        { label: 'Pin the clues to the motel corkboard', next: 'sq_dafino_2' }
+      ]
+    },
+    sq_dafino_2: {
+      title: 'Red Yarn', art: 'sq_dafino',
+      text: () => [
+        'Da Fino connects every clue with taut red yarn. He steps back, squinting like a grandmaster. Every single strand converges neatly on your own apartment address. You are also tailing yourself.'
+      ],
+      choices: [
+        { label: 'Answer the ringing motel phone', next: 'sq_dafino_3' }
+      ]
+    },
+    sq_dafino_3: {
+      title: 'The Farm Is Fine', art: 'sq_dafino',
+      text: (m) => [
+        'It is her parents calling to say the farm is doing splendidly. Nobody asks about her. Da Fino nods solemnly, deeply satisfied.',
+        m.dafino_count >= 2
+          ? 'He looks at you with genuine awe, reaches into his glovebox, and slides a laminated business card across the corkboard.'
+          : 'Nothing has moved an inch.'
+      ],
+      choices: (m) => {
+        if (m.dafino_count >= 2) {
+          return [{ label: 'Accept the partnership', incDaFino: true, questDone: 'dafino', ending: 7 }];
+        }
+        return [{ label: 'Head back to your street', incDaFino: true, questDone: 'dafino', arrival: 'fromSidequest:dafino', next: 's20' }];
+      }
+    },
+
+    /* ----- SCENE 21 ----- */
+    s21: {
+      title: 'The Mansion Again', art: 's21',
+      text: (m) => {
+        const lines = [
+          'You and Walter march back into the grand study with the whole puzzle finally snapped together: the empty briefcase, the missing girl who was never missing at all, and the quiet little embezzlement hiding behind the tears.'
+        ];
+        if (m.dafino_count > 0) lines.push('Out beyond the iron gates, Da Fino waves cheerfully from a crosswalk beside his tiny blue coupe.');
+        return lines;
+      },
+      choices: [
+        { label: 'Face the other Lebowski', row: 'true', arrival: 'fromTrue', next: 's22' },
+        { label: "Check the foundation's books with Walter first", next: 'sq_books_1' }
+      ]
+    },
+
+    /* ----- SIDE QUEST 10: THE FOUNDATION'S BOOKS ----- */
+    sq_books_1: {
+      title: "The Foundation's Books", art: 'sq_books',
+      text: () => [
+        'Before confronting anyone, Walter insists on a proper audit. You borrow a solar pocket calculator with a dying screen from the foyer desk and crack open the heavy leather ledger.',
+        'You spot indisputable proof of fraud on page one.'
+      ],
+      choices: [
+        { label: 'Point it out to Walter', next: 'sq_books_2' }
+      ]
+    },
+    sq_books_2: {
+      title: 'Procedural Thoroughness', art: 'sq_books',
+      text: () => [
+        'Walter refuses to cut corners and insists on reading to the very end. Three hours drift by under the desk lamp while the calculator flickers dimly.'
+      ],
+      choices: [
+        { label: 'Turn to the back cover', next: 'sq_books_3' }
+      ]
+    },
+    sq_books_3: {
+      title: 'The Wrong Charity', art: 'sq_books',
+      text: () => [
+        'By page ninety, you have somehow wandered into a 1987 youth orchestra ledger. Walter is moved by their plight, and a shiny recurring donor pledge form sits open in front of you.'
+      ],
+      choices: [
+        { label: 'Double down and sign the Patron\'s Circle pledge', setMem: { charity_donor: true }, questDone: 'books', ending: 11 },
+        { label: 'Sign a modest monthly pledge and walk back into the study', setMem: { charity_donor: true }, questDone: 'books', arrival: 'fromSidequest:books', next: 's21' }
+      ]
+    },
+
+    /* ----- SCENE 22 ----- */
+    s22: {
+      title: 'The Car Park, and Donny', art: 's22',
+      text: (m) => {
+        const lines = [
+          'Three familiar figures in black coats step out from behind a parked sedan under the buzzing lot lamps, demanding whatever cash you have left.',
+          'Walter squares his shoulders like a battleship. Beside you, Donny stands very quiet, one hand resting lightly against his chest.'
+        ];
+        if (m.met_record_nihilist) lines.push('The tallest one gives you a tiny disappointed nod, as if you were still debating German synth pressings.');
+        if (m.larry_essay_graded) lines.push('Walter briefly mutters that the neighbor\'s kid still deserved that B-minus.');
+        return lines;
+      },
+      choices: (m) => {
+        const list = [
+          { label: "Give them what's in your pockets", row: 'true', arrival: 'fromTrue', next: 's23' },
+          { label: 'Run for the alley doors', next: 's22_d1' },
+          { label: 'Offer to pay in full by cheque', next: 's22_d2' }
+        ];
+        if (m.donny_noticed_unwell && (m.donny_s4_done || m.donny_s15_done)) {
+          list.push({ label: 'Notice Donny clutching his chest and make him sit down on the curb', ending: 10 });
+        }
+        return list;
+      }
+    },
+    s22_d1: {
+      title: 'Bad Sandal Traction', art: 's22',
+      text: () => [
+        'You make a break for the alley doors, though rubber sandals were never built for track and field. Walter handles the scuffle behind you with loud, clumsy efficiency. When the dust settles, Donny is already sinking quietly to the asphalt.'
+      ],
+      choices: [
+        { label: 'Call for help', row: 'detour', arrival: 'fromDetour:s22', next: 's23' }
+      ]
+    },
+    s22_d2: {
+      title: 'No Personal Cheques', art: 's22',
+      text: () => [
+        'You pull out your chequebook and offer to settle the whole ransom on the hood of a car. They do not take personal cheques, and Walter turns the exchange into a chaotic wrestling match anyway.'
+      ],
+      choices: [
+        { label: 'Go to Donny', row: 'detour', arrival: 'fromDetour:s22', next: 's23' }
+      ]
+    },
+
+    /* ----- SCENE 23 ----- */
+    s23: {
+      title: 'The Clifftop, a Coffee Tin, the Wind', art: 's23',
+      text: (m) => {
+        const lines = [
+          'Morning breaks bright and salty over the Pacific bluffs. You and Walter stand at the edge of the sandstone cliff with a modest red coffee tin between you, while the sea breeze tugs steadily at your jacket.'
+        ];
+        if (m.sandal_fit) lines.push('For half a second you think about that beige sandal sitting under a spotlight down the coast, and how strangely well it fit.');
+        return lines;
+      },
+      choices: [
+        { label: 'Let Walter speak', row: 'true', arrival: 'fromTrue', next: 's24' },
+        { label: 'Speak yourself', next: 's23_d1' }
+      ]
+    },
+    s23_d1: {
+      title: 'Stolen by the Wind', art: 's23',
+      text: () => [
+        'You step forward to say a few short words about a gentle friend, and the Pacific wind steals every syllable right off your lips. Walter nods with misty eyes anyway.'
+      ],
+      choices: [
+        { label: 'Head back to the bar at the lanes', row: 'detour', arrival: 'fromDetour:s23', next: 's24' }
+      ]
+    },
+
+    /* ----- SCENE 24 ----- */
+    s24: {
+      title: 'The Bar, and the Stranger', art: 's24', cue: 'clink',
+      text: (m) => {
+        const lines = [
+          'Well, here we are at the polished wood counter. I am nursing a good sarsaparilla, and you have just ordered your usual. Behind us, the pins clatter in the warm glow of the semi-finals.'
+        ];
+        if (m.charity_donor) lines.push('The bartender slides a crisp thank-you postcard from the youth orchestra across the wood with your napkin.');
+        if (m.burkhalter_saturday) lines.push('Down the lane, Burkhalter waves cheerfully and mouths the word "Saturday."');
+        lines.push('It has been a long, crooked week, friend. Your team is up next.');
+        return lines;
+      },
+      choices: (m) => {
+        const list = [
+          { label: 'Go and bowl the semi-final', row: 'true', finish: 'semi_final' },
+          { label: 'Stay for one more', row: 'detour', finish: 'one_more' },
+          { label: 'Ask the bartender about the sarsaparilla shortage', next: 'sq_sarsaparilla_1' }
+        ];
+        if (m.donny_s4_done && m.donny_s7_done && m.donny_s15_done) {
+          list.push({ label: 'Open the folded napkin Donny left in his shoe locker', ending: 12 });
+        }
+        return list;
+      }
+    },
+
+    /* ----- SIDE QUEST 11: A SARSAPARILLA SHORTAGE ----- */
+    sq_sarsaparilla_1: {
+      title: 'A Sarsaparilla Shortage', art: 'sq_sarsaparilla',
+      text: () => [
+        'The alley bartender leans over the polished wood and whispers that the city\'s vintage sarsaparilla distributor has gone completely dark. I set my glass down—this is serious business.'
+      ],
+      choices: [
+        { label: 'Join the debate on root-extract logistics', next: 'sq_sarsaparilla_2' }
+      ]
+    },
+    sq_sarsaparilla_2: {
+      title: 'Inventory Until Thursday', art: 'sq_sarsaparilla',
+      text: () => [
+        'For twenty minutes the three of us trace regional freight routes on a cocktail napkin, convinced we are uncovering a beverage cartel. Then the bartender remembers a handwritten sign on the depot door: CLOSED FOR INVENTORY.'
+      ],
+      choices: [
+        { label: 'Accept a ten-cent distributor voucher', next: 'sq_sarsaparilla_3' }
+      ]
+    },
+    sq_sarsaparilla_3: {
+      title: 'Still Out of Stock', art: 'sq_sarsaparilla',
+      text: () => [
+        'The bartender slides a ten-cent voucher across the wood and pours me the very last inch from the bottle. It solved nothing, friend, though I appreciate the company.'
+      ],
+      choices: [
+        { label: 'Turn back to your drink', setMem: { sarsaparilla_voucher: true }, questDone: 'sarsaparilla', arrival: 'fromSidequest:sarsaparilla', next: 's24' }
+      ]
+    }
+  };
+
+  /* =========================================================================
+     ALL 14 ENDING SCRIPTS
+     ========================================================================= */
+  function getEndingContent(id, rugRows) {
+    const plainCount = rugRows.filter(r => r === 'detour').length;
+    const scripts = {
+      1: {
+        badge: 'Ending 1 of 14 — The True One', badgeClass: 'true-ending', title: 'The Whole Rug', art: 'ending_true', showRug: true,
+        paragraphs: [
+          'You tip your glass, wish me well, and amble back toward the lanes where Walter is already chalking his thumb. Every turn, every bump, every absurd detour avoided—twenty-four unbroken rows from fringe to fringe.',
+          'It is a damn fine rug. Holds the whole room together, just like it was meant to. Take it easy out there.'
+        ]
+      },
+      2: {
+        badge: 'Ending 2 of 14', badgeClass: '', title: 'The Short One', art: 's3',
+        paragraphs: [
+          'You look down at the ruined wool, shrug, and decide life is far too brief to feud over floor coverings. You roll it up, carry it out to the alley bins, and enjoy a remarkably peaceful week.',
+          'No mansions, no briefcases, no marmots. The whole story is over in minutes. Everyone is fine. Donny is fine.'
+        ]
+      },
+      3: {
+        badge: 'Ending 3 of 14', badgeClass: '', title: 'The Other Lebowski', art: 's5',
+        paragraphs: [
+          'You look the two intruders square in the eye and tell them yes, you are indeed the wealthy Lebowski. They apologize profusely and escort you straight to the Beverly Hills estate.',
+          'By Friday you are stuck signing charity checks, arguing with a butler, and pretending you understand municipal bonds. You got the name, and everything that came with it.'
+        ]
+      },
+      4: {
+        badge: 'Ending 4 of 14', badgeClass: '', title: 'Gainful Employment', art: 's5',
+        paragraphs: [
+          'Something in the old man\'s booming lecture strikes a chord. You shake his hand, iron your one collared shirt, and start Monday morning at nine sharp in regional logistics.',
+          'You earn a dental plan, a modest commute, and a sensible haircut. Your bowling ball sits in the back of the closet, dreaming of better days.'
+        ]
+      },
+      5: {
+        badge: 'Ending 5 of 14', badgeClass: '', title: 'Not My Job', art: 's8',
+        paragraphs: [
+          'You push the black pager politely back across the mahogany desk and tell him you are a bowler, not a courier. He scowls, you nod, and you drive home in time for the late movie.',
+          'Somewhere in the hills a ransom goes sideways, a marmot stays in its cage, and you never learn a single word of it.'
+        ]
+      },
+      6: {
+        badge: 'Ending 6 of 14', badgeClass: '', title: 'Toe Truther', art: 's13',
+        paragraphs: [
+          'You take the velvet envelope at face value and feel a civic duty to warn the neighborhood. Within a week you are holding court at the diner, sketching timelines on paper placemats.',
+          'By November you are mimeographing a monthly newsletter called The Green Polish Report. Nobody subscribes, but you have never felt more certain.'
+        ]
+      },
+      7: {
+        badge: 'Ending 7 of 14', badgeClass: '', title: 'Partner, Da Fino & Associates', art: 'sq_dafino',
+        paragraphs: [
+          'Three full laps around the same corkboard is more than enough proof of dedication. Da Fino hands you a laminated badge, clears the burger wrappers off the passenger seat, and paints your name on the motel door.',
+          'You still have not found Fawn Knutson, and half the red yarn still points to your own apartment, but business is steady.'
+        ]
+      },
+      8: {
+        badge: 'Ending 8 of 14', badgeClass: '', title: 'Opening Night', art: 'sq_marty',
+        paragraphs: [
+          'You climb onto the stage to show Marty what you mean about the third movement. He gasps with delight, dims the house lights, and refuses to let you step back down.',
+          'On opening night, the quintet becomes a sextet. Your solo in the cardigan earns three polite claps and a complimentary month off the rent.'
+        ]
+      },
+      9: {
+        badge: 'Ending 9 of 14', badgeClass: '', title: 'The Eagles Ending', art: 's18',
+        paragraphs: [
+          'You bite your tongue in the back seat, determined not to be rude after a long night. The cabbie turns the volume up two notches and taps the steering wheel in bliss.',
+          'It is a very long ride home across the basin, and every polished guitar harmony settles permanently into your bones. You are still humming it at breakfast.'
+        ]
+      },
+      10: {
+        badge: 'Ending 10 of 14', badgeClass: 'true-ending', title: 'Donny Bowls Tomorrow', art: 'ending_donny',
+        paragraphs: [
+          'You catch the pale set of Donny\'s jaw before anyone throws a punch. Ignoring the three men in black coats, you take Donny gently by the elbow, sit him down on the curb, and send the bartender for cold water and a cab to the clinic.',
+          'The doctor later tells you that you caught it just in time. Everyone is alright, and Donny bowls tomorrow.'
+        ]
+      },
+      11: {
+        badge: 'Ending 11 of 14', badgeClass: 'true-ending', title: 'The Patron of the Arts', art: 'sq_books',
+        paragraphs: [
+          'You sign the Patron\'s Circle pledge with a flourish, and by Tuesday the Los Angeles youth orchestra has named a brass section after you.',
+          'You wear your bathrobe to the autumn gala, sip complimentary punch, and nobody dares tell you it isn\'t haute couture.'
+        ]
+      },
+      12: {
+        badge: 'Ending 12 of 14', badgeClass: 'true-ending', title: 'Happy Birthday, Donny', art: 'sq_donny',
+        paragraphs: [
+          'You walk over to shoe locker fourteen and unfold the neat paper napkin Donny tucked inside. In careful blue ballpoint, he had written: "My birthday is this Thursday—cake on me after league!"',
+          'You tuck the napkin into your pocket, buy a slice of stale alley cake at the counter, and raise your glass to the quietest, kindest bowler on the lane.'
+        ]
+      },
+      13: {
+        badge: 'Ending 13 of 14', badgeClass: '', title: 'A Clean Rug, Mostly', art: 's3',
+        paragraphs: [
+          'You rent the industrial steam-cleaner, then a second one, then a book on Persian dye chemistry. By Thursday you have forgotten all about bowling, the stain is eighty percent gone, and you have discovered a quiet new calling.'
+        ]
+      },
+      14: {
+        badge: 'Ending 14 of 14 — Patchy Loom', badgeClass: 'patchy-ending', title: 'Full Loom, Wrong Room', art: 's24', showRug: true,
+        paragraphs: [
+          'All twenty-four rows are laid down on the loom now, and the story still carried you home to the bar. Look closely at the weave, though: ' + (plainCount === 1 ? 'one plain band interrupts' : `${plainCount} plain bands interrupt`) + ' the geometry.',
+          'It is an honest, lopsided tapestry, friend. Step back or start fresh whenever you feel like chasing the whole unbroken pattern.'
+        ]
+      }
+    };
+    return scripts[id] || scripts[14];
+  }
+
+  /* =========================================================================
+     GAME STATE, TITLE SCREEN & ACTIVE RUN PERSISTENCE
+     ========================================================================= */
+  function createInitialState() {
+    return {
+      screen: 'game', // 'title' | 'game'
+      nodeId: 's1',
+      arrival: 'start',
+      endingId: null,
+      rugRows: [],
+      memory: {
+        bodega_creamer: false,
+        scrubbed_rug: false,
+        met_record_nihilist: false,
+        burkhalter_saturday: false,
+        pomeranian_papers: false,
+        knox_filmed: false,
+        marmot_permit: false,
+        marty_notes: false,
+        larry_essay_graded: false,
+        sandal_fit: false,
+        dafino_count: 0,
+        charity_donor: false,
+        sarsaparilla_voucher: false,
+        donny_listened_count: 0,
+        donny_noticed_unwell: false,
+        donny_s4_done: false,
+        donny_s7_done: false,
+        donny_s15_done: false
+      }
+    };
+  }
+
+  let state = createInitialState();
+  state.screen = 'title';
+  let historyStack = [];
+  let isTransitioning = false;
+  let focusedChoiceIdx = 0;
+  let activeArchiveTab = 'endings';
+
+  function cloneState(s) {
+    return {
+      screen: s.screen,
+      nodeId: s.nodeId,
+      arrival: s.arrival,
+      endingId: s.endingId,
+      rugRows: s.rugRows.slice(),
+      memory: Object.assign({}, s.memory)
+    };
+  }
+
+  function hasSavedRun() {
+    try {
+      const raw = localStorage.getItem(KEYS.active);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.state && NODES[parsed.state.nodeId]);
+    } catch (e) { return false; }
+  }
+
+  function persistActiveRun() {
+    if (state.screen !== 'game') return;
+    try {
+      localStorage.setItem(KEYS.active, JSON.stringify({ state, historyStack }));
+    } catch (e) {}
+  }
+
+  function restoreActiveRun() {
+    try {
+      const raw = localStorage.getItem(KEYS.active);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.state && NODES[parsed.state.nodeId]) {
+        state = parsed.state;
+        state.screen = 'game';
+        historyStack = Array.isArray(parsed.historyStack) ? parsed.historyStack : [];
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  /* =========================================================================
+     DOM REFERENCES & RENDERING
+     ========================================================================= */
+  const elStoryCard = document.getElementById('story-card');
+  const elArtStage = document.getElementById('art-stage');
+  const elCardBody = document.getElementById('card-body');
+  const elDesktopRug = document.getElementById('desktop-rug-container');
+  const elMobileRug = document.getElementById('mobile-rug-container');
+  const elModalRug = document.getElementById('modal-rug-container');
+  const elRugCaption = document.getElementById('rug-caption');
+  const elModalRugCaption = document.getElementById('modal-rug-caption');
+  const btnBack = document.getElementById('btn-back');
+  const btnTone = document.getElementById('btn-tone');
+  const btnAudio = document.getElementById('btn-audio');
+  const btnArchive = document.getElementById('btn-archive');
+  const btnRestart = document.getElementById('btn-restart');
+  const modalArchive = document.getElementById('modal-archive');
+  const archiveModalBody = document.getElementById('archive-modal-body');
+  const modalRug = document.getElementById('modal-rug');
+  const elToast = document.getElementById('toast');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    elToast.textContent = msg;
+    elToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => elToast.classList.remove('show'), 2800);
+  }
+
+  function getStrangerRugComment() {
+    const n = state.rugRows.length;
+    const plain = state.rugRows.filter(r => r === 'detour').length;
+    if (n === 0) return 'An empty loom. Every turn of the story lays down a thread.';
+    if (n < 24 && plain === 0) return 'Clean work so far. The pattern holds from edge to edge.';
+    if (n < 24 && plain > 0) return 'Coming along nicely, though a plain band or two crept into the weave.';
+    if (plain === 0) return 'Twenty-four unbroken rows. Really ties the whole room together.';
+    return 'All twenty-four rows are down, with a few plain stretches where the road wandered.';
+  }
+
+  function updateRugDisplays() {
+    const vert = renderRugSVG(state.rugRows, 'vertical');
+    const horiz = renderRugSVG(state.rugRows, 'horizontal');
+    elDesktopRug.innerHTML = vert;
+    elMobileRug.innerHTML = horiz;
+    elModalRug.innerHTML = vert;
+    const cap = getStrangerRugComment();
+    elRugCaption.textContent = cap;
+    elModalRugCaption.textContent = cap;
+  }
+
+  function updateTopBar() {
+    btnBack.disabled = state.screen !== 'game' || historyStack.length === 0;
+    btnTone.textContent = toneMode === 'classic' ? 'Tone: Classic' : 'Tone: Mild';
+    btnAudio.textContent = isMuted ? 'Sound: Off' : 'Sound: On';
+    const found = loadList(KEYS.endings);
+    btnArchive.textContent = `Archive (${found.length}/14)`;
+  }
+
+  function renderCurrentView(withFade = false) {
+    const draw = () => {
+      updateTopBar();
+      updateRugDisplays();
+      focusedChoiceIdx = 0;
+
+      if (state.screen === 'title') {
+        renderTitleView();
+      } else if (state.endingId !== null) {
+        renderEndingView();
+      } else {
+        renderNodeView();
+      }
+      persistActiveRun();
+    };
+
+    if (!withFade) { draw(); return; }
+
+    isTransitioning = true;
+    elStoryCard.classList.add('fading');
+    setTimeout(() => {
+      draw();
+      elStoryCard.classList.remove('fading');
+      isTransitioning = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 160);
+  }
+
+  function renderTitleView() {
+    elArtStage.innerHTML = getSceneSVG('title');
+    const canContinue = hasSavedRun();
+    const found = loadList(KEYS.endings).length;
+
+    elCardBody.innerHTML = `
+      <div class="title-hero">
+        <div class="title-kicker">Los Angeles &middot; 1991</div>
+        <h1 class="title-main">THE RUG</h1>
+        <p class="title-sub">walk through the story, and wander off it</p>
+        <p class="title-blurb">
+          A story game of unlabelled choices. One true path weaves all twenty-four patterned rows of the rug;
+          detours lay down plain oatmeal threads; side quests wander off and settle nothing at all.
+        </p>
+        <div class="title-actions">
+          ${canContinue ? `<button id="btn-title-continue" class="primary-btn">Continue Saved Run</button>` : ''}
+          <button id="btn-title-new" class="${canContinue ? 'secondary-btn' : 'primary-btn'}">Start New Run</button>
+          <button id="btn-title-archive" class="secondary-btn">Archive (${found}/14)</button>
+        </div>
+      </div>
+    `;
+
+    const btnCont = document.getElementById('btn-title-continue');
+    if (btnCont) {
+      btnCont.addEventListener('click', () => {
+        restoreActiveRun();
+        playCue('pluck');
+        renderCurrentView(true);
+      });
+    }
+    document.getElementById('btn-title-new').addEventListener('click', startNewRun);
+    document.getElementById('btn-title-archive').addEventListener('click', () => openArchiveModal('endings'));
+  }
+
+  function renderNodeView() {
+    const node = NODES[state.nodeId];
+    elArtStage.innerHTML = getSceneSVG(node.art);
+
+    const bridge = getBridgeText(state.nodeId, state.arrival);
+    const paragraphs = typeof node.text === 'function' ? node.text(state.memory) : node.text;
+    const choices = typeof node.choices === 'function' ? node.choices(state.memory) : node.choices;
+
+    let html = '';
+    if (bridge) {
+      html += `<div class="stranger-bridge">${applyTone(bridge)}</div>`;
+    }
+    html += `<div class="scorecard-rule"><h1 class="scene-title">${node.title}</h1></div>`;
+    html += `<div class="narration">`;
+    paragraphs.forEach((p, idx) => {
+      const isCallback = idx >= 2 && paragraphs.length > 2;
+      html += `<p class="${isCallback ? 'callback-line' : ''}">${applyTone(p)}</p>`;
+    });
+    html += `</div>`;
+
+    html += `<div class="choices-list">`;
+    choices.forEach((ch, idx) => {
+      html += `
+        <button class="choice-btn${idx === 0 ? ' focused-choice' : ''}" data-choice-idx="${idx}">
+          <span class="choice-key">${idx + 1}</span>
+          <span>${applyTone(ch.label)}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+
+    elCardBody.innerHTML = html;
+    elCardBody.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isTransitioning) return;
+        chooseOption(parseInt(btn.getAttribute('data-choice-idx'), 10));
+      });
+      btn.addEventListener('mouseenter', () => {
+        setFocusedChoice(parseInt(btn.getAttribute('data-choice-idx'), 10));
+      });
+    });
+  }
+
+  function setFocusedChoice(idx) {
+    const btns = elCardBody.querySelectorAll('.choice-btn');
+    if (!btns.length) return;
+    focusedChoiceIdx = (idx + btns.length) % btns.length;
+    btns.forEach((b, i) => b.classList.toggle('focused-choice', i === focusedChoiceIdx));
+  }
+
+  function renderEndingView() {
+    const content = getEndingContent(state.endingId, state.rugRows);
+    elArtStage.innerHTML = getSceneSVG(content.art);
+
+    let html = `<span class="ending-badge ${content.badgeClass}">${content.badge}</span>`;
+    html += `<div class="scorecard-rule"><h1 class="scene-title">${content.title}</h1></div>`;
+    html += `<div class="narration">`;
+    content.paragraphs.forEach(p => { html += `<p>${applyTone(p)}</p>`; });
+    html += `</div>`;
+
+    if (content.showRug) {
+      html += `<div class="ending-rug-showcase">${renderRugSVG(state.rugRows, 'vertical')}</div>`;
+    }
+
+    html += `
+      <div class="ending-actions">
+        <button id="btn-ending-restart" class="primary-btn">Start New Run</button>
+        <button id="btn-ending-back" class="secondary-btn">Step Back One Choice</button>
+        <button id="btn-ending-archive" class="secondary-btn">Open Archive</button>
+      </div>
+    `;
+    elCardBody.innerHTML = html;
+
+    document.getElementById('btn-ending-restart').addEventListener('click', startNewRun);
+    document.getElementById('btn-ending-back').addEventListener('click', undoChoice);
+    document.getElementById('btn-ending-archive').addEventListener('click', () => openArchiveModal('endings'));
+  }
+
+  function chooseOption(idx) {
+    const node = NODES[state.nodeId];
+    const choices = typeof node.choices === 'function' ? node.choices(state.memory) : node.choices;
+    const ch = choices[idx];
+    if (!ch) return;
+
+    historyStack.push(cloneState(state));
+
+    if (ch.setMem) Object.assign(state.memory, ch.setMem);
+    if (ch.incDaFino) state.memory.dafino_count += 1;
+    if (ch.incDonny) state.memory.donny_listened_count += 1;
+    if (ch.questDone) {
+      if (saveToList(KEYS.quests, ch.questDone)) {
+        showToast(`Side Quest Survived: ${QUESTS_META[ch.questDone].title}`);
+      }
+    }
+
+    if (ch.row) {
+      state.rugRows.push(ch.row);
+      playCue(ch.row === 'true' ? 'true_weave' : 'detour_tap');
+    } else {
+      playCue('pluck');
+    }
+
+    if (ch.finish === 'semi_final') {
+      const allTrue = state.rugRows.length === 24 && state.rugRows.every(r => r === 'true');
+      const endId = allTrue ? 1 : 14;
+      state.endingId = endId;
+      playCue('ending');
+      if (saveToList(KEYS.endings, endId)) showToast(`Ending Unlocked: ${ENDINGS_META[endId].title}`);
+    } else if (ch.finish === 'one_more') {
+      state.endingId = 14;
+      playCue('ending');
+      if (saveToList(KEYS.endings, 14)) showToast(`Ending Unlocked: ${ENDINGS_META[14].title}`);
+    } else if (ch.ending) {
+      state.endingId = ch.ending;
+      playCue('ending');
+      if (saveToList(KEYS.endings, ch.ending)) showToast(`Ending Unlocked: ${ENDINGS_META[ch.ending].title}`);
+    } else if (ch.next) {
+      state.nodeId = ch.next;
+      state.arrival = ch.arrival || 'fromTrue';
+      if (NODES[ch.next] && NODES[ch.next].cue) playCue(NODES[ch.next].cue);
+    }
+
+    renderCurrentView(true);
+  }
+
+  function undoChoice() {
+    if (state.screen !== 'game' || historyStack.length === 0 || isTransitioning) return;
+    state = historyStack.pop();
+    playCue('pluck');
+    renderCurrentView(true);
+  }
+
+  function startNewRun() {
+    if (isTransitioning) return;
+    historyStack = [];
+    state = createInitialState();
+    state.screen = 'game';
+    playCue('pluck');
+    renderCurrentView(true);
+  }
+
+  /* =========================================================================
+     TABBED ARCHIVE MODAL (14 ENDINGS / 12 SIDE QUESTS / POCKET LOG)
+     ========================================================================= */
+  function openArchiveModal(tab = 'endings') {
+    activeArchiveTab = tab;
+    renderArchiveModalBody();
+    modalArchive.classList.add('open');
+  }
+
+  function renderArchiveModalBody() {
+    const foundEndings = loadList(KEYS.endings);
+    const foundQuests = loadList(KEYS.quests);
+    document.getElementById('tab-endings-count').textContent = foundEndings.length;
+    document.getElementById('tab-quests-count').textContent = foundQuests.length;
+
+    modalArchive.querySelectorAll('.modal-tab').forEach(t => {
+      t.classList.toggle('active', t.getAttribute('data-tab') === activeArchiveTab);
+    });
+
+    if (activeArchiveTab === 'endings') {
+      let html = `<div class="gallery-grid">`;
+      for (let id = 1; id <= 14; id++) {
+        const m = ENDINGS_META[id];
+        const unlocked = foundEndings.includes(id);
+        html += `
+          <div class="gallery-card ${unlocked ? '' : 'locked'}">
+            <div class="gallery-emblem">
+              ${unlocked ? getSceneSVG(m.art) : `<span style="font-family:Georgia,serif;font-weight:700;font-size:1.1rem;color:#574D46;">?</span>`}
+            </div>
+            <div>
+              <div class="gallery-card-title">${id}. ${unlocked ? m.title : 'Undiscovered'}</div>
+              <div class="gallery-card-desc">${unlocked ? applyTone(m.epitaph) : m.hint}</div>
+            </div>
+          </div>`;
+      }
+      archiveModalBody.innerHTML = html + `</div>`;
+    } else if (activeArchiveTab === 'quests') {
+      let html = `<div class="gallery-grid">`;
+      Object.values(QUESTS_META).forEach(q => {
+        const unlocked = foundQuests.includes(q.id);
+        html += `
+          <div class="gallery-card ${unlocked ? '' : 'locked'}">
+            <div class="gallery-emblem">
+              ${unlocked ? getSceneSVG(q.art) : `<span style="font-family:Georgia,serif;font-weight:700;font-size:1.1rem;color:#574D46;">?</span>`}
+            </div>
+            <div>
+              <div class="gallery-card-title">${unlocked ? q.title : 'Unsurvived Detour'}</div>
+              <div class="gallery-card-desc">${unlocked ? applyTone(q.desc) : 'A promising side road waiting somewhere along the week.'}</div>
+            </div>
+          </div>`;
+      });
+      archiveModalBody.innerHTML = html + `</div>`;
+    } else {
+      const m = state.memory;
+      const items = [];
+      if (m.bodega_creamer) items.push(['Canister of 1988 Powdered Creamer', 'Bought at the corner bodega. Unopened.']);
+      if (m.scrubbed_rug) items.push(['Baking Soda Dust on Your Cuffs', 'Proof of an honest hour spent on your knees.']);
+      if (m.met_record_nihilist) items.push(["Nihilist's Record-Shop Nod", 'Agreed on nothing after sixty minutes.']);
+      if (m.burkhalter_saturday) items.push(["Burkhalter's Saturday Carbon Copy", 'Hearing scheduled for Saturday. Next slot: Saturday.']);
+      if (m.pomeranian_papers) items.push(['Four Inches Missing From Left Shoelace', 'Courtesy of a third-place Pasadena lineage.']);
+      if (m.knox_filmed) items.push(['Nine Hours of Unwitting Screen Time', 'You, waiting politely to hear an art concept.']);
+      if (m.marmot_permit) items.push(['Laminated Exotic-Rodent Permit', 'Left by a polite man with an empty velvet carrier.']);
+      if (m.marty_notes) items.push(['Choreography Notes Given', 'The interpretive dance cycle is now entirely about you.']);
+      if (m.larry_essay_graded) items.push(['Red-Ink Grading Smudge', 'A firm B-minus tucked under the wrong wiper blade.']);
+      if (m.sandal_fit) items.push(['A Glowing Memory of a Sandal You Left Behind', 'Fit better than your own shoes. Deeply unsettling.']);
+      if (m.dafino_count > 0) items.push([`A Receipt for Pickled Okra (Laps: ${m.dafino_count})`, 'All red yarn points straight back to your apartment.']);
+      if (m.charity_donor) items.push(['Youth Orchestra Donor Receipt #402', 'Signed by mistake on page ninety of the wrong ledger.']);
+      if (m.sarsaparilla_voucher) items.push(['10¢ Sarsaparilla Distributor Voucher', 'Valid after Thursday\'s inventory.']);
+      if (m.donny_listened_count > 0) items.push([`Times You Let Donny Speak (${m.donny_listened_count})`, 'He keeps patting a folded napkin in his shirt pocket.']);
+
+      let html = `<p class="pocket-sub">Memories &amp; souvenirs accumulated this run. It remembers. It never helps.</p>`;
+      if (items.length === 0) {
+        html += `<p style="color:var(--ink-muted); font-size:0.92rem;">Your pockets are empty for now.</p>`;
+      } else {
+        items.forEach(([title, note]) => {
+          html += `<div class="pocket-item"><div class="pocket-item-title">${title}</div><div class="pocket-item-note">${note}</div></div>`;
+        });
+      }
+      archiveModalBody.innerHTML = html;
+    }
+  }
+
+  function closeModals() {
+    modalArchive.classList.remove('open');
+    modalRug.classList.remove('open');
+  }
+
+  /* =========================================================================
+     EVENT LISTENERS & KEYBOARD / TV ERGONOMICS
+     ========================================================================= */
+  document.getElementById('brand-home').addEventListener('click', () => {
+    state.screen = 'title';
+    renderCurrentView(true);
+  });
+
+  btnBack.addEventListener('click', undoChoice);
+  btnRestart.addEventListener('click', startNewRun);
+  btnArchive.addEventListener('click', () => openArchiveModal('endings'));
+
+  btnTone.addEventListener('click', () => {
+    toneMode = toneMode === 'classic' ? 'mild' : 'classic';
+    try { localStorage.setItem(KEYS.tone, toneMode); } catch (e) {}
+    renderCurrentView(false);
+    showToast(toneMode === 'classic' ? 'Tone: Classic' : 'Tone: Mild');
+  });
+
+  btnAudio.addEventListener('click', () => {
+    isMuted = !isMuted;
+    try { localStorage.setItem(KEYS.mute, isMuted ? '1' : '0'); } catch (e) {}
+    updateTopBar();
+    showToast(isMuted ? 'Sound Muted' : 'Sound On');
+  });
+
+  document.getElementById('btn-close-archive').addEventListener('click', closeModals);
+  document.getElementById('btn-close-rug').addEventListener('click', closeModals);
+  document.getElementById('btn-inspect-rug').addEventListener('click', () => modalRug.classList.add('open'));
+  elDesktopRug.addEventListener('click', () => modalRug.classList.add('open'));
+  document.getElementById('mobile-rug-bar').addEventListener('click', () => modalRug.classList.add('open'));
+
+  modalArchive.querySelectorAll('.modal-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeArchiveTab = tab.getAttribute('data-tab');
+      renderArchiveModalBody();
+    });
+  });
+
+  modalArchive.addEventListener('click', e => { if (e.target === modalArchive) closeModals(); });
+  modalRug.addEventListener('click', e => { if (e.target === modalRug) closeModals(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModals(); return; }
+    const modalOpen = modalArchive.classList.contains('open') || modalRug.classList.contains('open');
+    if (modalOpen) return;
+
+    const k = e.key.toLowerCase();
+    if ((k === 'z' || e.key === 'Backspace') && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault(); undoChoice(); return;
+    }
+    if (k === 'r') { modalRug.classList.add('open'); return; }
+    if (k === 'e') { openArchiveModal('endings'); return; }
+    if (k === 't') { btnTone.click(); return; }
+    if (k === 'm') { btnAudio.click(); return; }
+
+    if (state.screen === 'game' && state.endingId === null) {
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        chooseOption(parseInt(e.key, 10) - 1);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault(); setFocusedChoice(focusedChoiceIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault(); setFocusedChoice(focusedChoiceIdx - 1);
+      } else if (e.key === 'Enter') {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag !== 'BUTTON') {
+          e.preventDefault();
+          chooseOption(focusedChoiceIdx);
+        }
+      }
+    }
+  });
+
+  /* =========================================================================
+     BOOT
+     ========================================================================= */
+  window.addEventListener('load', () => {
+    renderCurrentView(false);
+  });
+})();
+</script>
+</body>
+</html>
